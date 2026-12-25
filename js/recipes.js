@@ -17,11 +17,11 @@ window.LEVIS_KITCHEN_DATA = {
       heroEyebrow: "Healthy Home-Made Cooking Journal",
       heroTitle: "Levi's kitchen",
       heroLead:
-        "A quiet, spacious home for nourishing everyday recipes — cooked from whole ingredients, written step by step, and stripped of unnecessary noise.",
+        "The Saint Graal of home-made healthy and nourishing everyday recipes. The page is under constant development and aims to help everyone.",
 
       storyHeading: "About this page",
       storyParagraphs: [
-        "Levi's kitchen was created with a simple conviction: eating well at home does not require complicated gadgets, ultra-processed shortcuts, or cluttered pages full of distractions. It starts with fresh vegetables, clean proteins, whole grains, herbs, and calm attention at the stove.",
+        "The page is founded and funded by a Hungarian university student, called Levente Farkas. Although studying business, the page remains non-profit and promotes healthy lifestyle. The page contains healthy, diet-friendly dishes and aims to take part in other aspects of the dietetic industry.",
         "Every dish in this collection is tested for balanced everyday nutrition and genuine flavour. Use the category tabs in the top menu to explore light wraps, wholesome chicken and lean beef dishes, four-season plates, grain and fish bowls, egg and pasta dishes, post-workout recovery meals, dependable everyday classics, and naturally sweetened desserts.",
         "Each recipe gives you a clear photograph, a detailed culinary description, exact ingredients, and a structured step-by-step cooking process where every single section carries its own time."
       ],
@@ -104,12 +104,12 @@ window.LEVIS_KITCHEN_DATA = {
       heroEyebrow: "Egészséges házi receptgyűjtemény",
       heroTitle: "Levi's kitchen",
       heroLead:
-        "Letisztult, szellős otthon a tápláló, házilag készített ételeknek — valódi alapanyagokból, lépésről lépésre leírva, minden felesleges zaj nélkül.",
+        "A házi készítésű, egészséges és tápláló mindennapi receptek Szent Grálja. Az oldal folyamatos fejlesztés alatt áll, és célja, hogy mindenkinek segítsen.",
 
       storyHeading: "Az oldalról",
       storyParagraphs: [
-        "A Levi's kitchen egy egyszerű meggyőződésből született: az egészséges otthoni főzéshez nincs szükség bonyolult konyhai gépekre, félkész alapanyagokra vagy zsúfolt, reklámokkal teli receptoldalakra. Minden a friss zöldségeknél, minőségi fehérjéknél, teljes értékű gabonáknál és a fűszerek tiszta ízénél kezdődik.",
-        "Az itt szereplő ételek mindegyike a kiegyensúlyozott mindennapi táplálkozást és a valódi, házias ízeket szolgálja. A felső menüsáv füleivel könnyedén válogathatsz a könnyű wrapek, szaftos csirke- és sovány marhahúsos fogások, négy évszakra bontott szezonális ételek, tálak, tojásos és tésztás fogások, edzés utáni tányérok, hétköznapi kedvencek és egészséges desszertek között.",
+        "Az oldalt egy magyar egyetemista, Farkas Levente alapította és finanszírozza. Bár gazdasági tanulmányokat folytat, az oldal nonprofit marad, és az egészséges életmódot népszerűsíti. Az oldal egészséges, diétabarát ételeket tartalmaz, és célja, hogy a dietetikai szektor más területein is szerepet vállaljon.",
+        "Az itt szereplő ételek mindegyike a kiegyensúlyozott mindennapi táplálkozást és a valódi, házias ízeket szolgálja. A felső menüsáv füleivel könnyedén válogathatsz a könnyű wrapek, szaftos csirke- és sovány marhahúsos fogások, négy évszakra bontott szezonális ételek, tálak, tojásos és tésztás fogások, vegán ételek, edzés utáni tányérok, hétköznapi kedvencek és egészséges desszertek között.",
         "Minden recepthez étvágygerjesztő fotó, részletes leírás, pontos hozzávalólista és szakaszokra bontott, lépésről lépésre követhető elkészítési folyamat tartozik — minden egyes szakasz pontos időtartamával."
       ],
 
@@ -264,12 +264,25 @@ window.LEVIS_KITCHEN_DATA = {
       en: {
         name: "Pasta",
         description:
-          "Whole-wheat and legume pastas tossed with blistered vegetables, silky vegetable sauces, toasted nuts, and bright citrus — light, vibrant comfort without heaviness."
+          "Whole-wheat and everyday pastas tossed with simple pantry sauces, blistered vegetables, garlic, olive oil, and bright herbs — quick, effortless comfort without heaviness."
       },
       hu: {
         name: "Tészta",
         description:
-          "Teljes kiőrlésű és hüvelyes alapú tészták sült zöldségekkel, selymes zöldségmártásokkal, pirított magvakkal és friss citrussal — könnyed, elnehezülés nélküli kényeztetés."
+          "Egyszerű, gyors házi tésztaételek fokhagymával, olívaolajjal, sült zöldségekkel, tonhallal és friss fűszerekkel — könnyed, pillanatok alatt elkészülő fogások."
+      }
+    },
+    {
+      id: "vegan",
+      en: {
+        name: "Vegan",
+        description:
+          "100% plant-based home-cooked dishes built on legumes, crispy tofu, roasted vegetables, toasted nuts, and vibrant spices — rich in fibre, complete plant protein, and bold natural flavour."
+      },
+      hu: {
+        name: "Vegán",
+        description:
+          "100%-ban növényi alapú házi ételek hüvelyesekkel, ropogós tofuval, sült zöldségekkel, pirított magvakkal és melengető fűszerekkel — rostban, növényi fehérjében és tiszta ízekben gazdagon."
       }
     },
     {

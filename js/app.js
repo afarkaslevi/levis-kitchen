@@ -248,12 +248,15 @@
     for (var i = 0; i < DATA.categories.length; i++) {
       var cat = DATA.categories[i];
       var catCopy = cat[state.lang];
+      var veganTabClass = cat.id === "vegan" ? " menu-tab--vegan" : "";
       tabsHtml +=
         '<a href="#' +
         escapeHtml(cat.id) +
         '" id="tab-' +
         escapeHtml(cat.id) +
-        '" class="menu-tab ' +
+        '" class="menu-tab' +
+        veganTabClass +
+        " " +
         (activeTabId === cat.id ? "is-active" : "") +
         '">' +
         escapeHtml(catCopy.name) +
@@ -268,6 +271,37 @@
       "</a>";
 
     els.menuTabs.innerHTML = tabsHtml;
+  }
+
+  function renderInstagramLogoSvg() {
+    return (
+      '<svg class="social-app-logo" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<defs>' +
+      '<radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">' +
+      '<stop offset="0%" stop-color="#fdf497" />' +
+      '<stop offset="5%" stop-color="#fdf497" />' +
+      '<stop offset="45%" stop-color="#fd5949" />' +
+      '<stop offset="60%" stop-color="#d6249f" />' +
+      '<stop offset="90%" stop-color="#285AEB" />' +
+      "</radialGradient>" +
+      "</defs>" +
+      '<rect width="24" height="24" rx="6" fill="url(#ig-grad)" />' +
+      '<rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#ffffff" stroke-width="1.75" />' +
+      '<circle cx="12" cy="12" r="3.6" fill="none" stroke="#ffffff" stroke-width="1.75" />' +
+      '<circle cx="16.5" cy="7.5" r="1.05" fill="#ffffff" />' +
+      "</svg>"
+    );
+  }
+
+  function renderLinkedInLogoSvg() {
+    return (
+      '<svg class="social-app-logo" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<rect width="24" height="24" rx="5" fill="#0A66C2" />' +
+      '<circle cx="7.4" cy="7.5" r="1.45" fill="#ffffff" />' +
+      '<rect x="6.15" y="10.1" width="2.5" height="8" rx="0.4" fill="#ffffff" />' +
+      '<path d="M11.1 10.1h2.38v1.12h.04c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.66 3 3.83v4.35h-2.5v-3.86c0-.92-.02-2.1-1.28-2.1-1.29 0-1.48 1-1.48 2.04v3.92H11.1v-8z" fill="#ffffff" />' +
+      "</svg>"
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -316,13 +350,16 @@
         return r.category === cat.id;
       }).length;
       var indexLabel = padTwo(c + 1);
+      var veganRowClass = cat.id === "vegan" ? " directory-row--vegan" : "";
 
       directoryRowsHtml +=
         '<a href="#' +
         escapeHtml(cat.id) +
         '" id="dir-cat-' +
         escapeHtml(cat.id) +
-        '" class="directory-row">' +
+        '" class="directory-row' +
+        veganRowClass +
+        '">' +
         '<div class="directory-row-left">' +
         '<span class="directory-index">' +
         indexLabel +
@@ -342,6 +379,13 @@
         "</a>";
     }
 
+    var founderAlt =
+      state.lang === "hu"
+        ? "Farkas Levente — a Levi's kitchen alapítója"
+        : "Levente Farkas — Founder of Levi's kitchen";
+    var socialsAria =
+      state.lang === "hu" ? "Farkas Levente közösségi oldalai" : "Levente Farkas social profiles";
+
     els.main.innerHTML =
       '<div class="view-fade">' +
       '<section class="container about-hero">' +
@@ -358,9 +402,28 @@
       '<img src="./images/levis-kitchen-hero.jpg" alt="Levi\'s kitchen fresh herbs, olive oil, and seasonal produce on linen" />' +
       "</figure>" +
       '<div class="about-story">' +
+      '<div class="about-story-aside">' +
       '<h2 class="section-heading">' +
       escapeHtml(t.storyHeading) +
       "</h2>" +
+      '<div class="founder-card">' +
+      '<figure class="founder-photo-wrap">' +
+      '<img src="./images/levente-farkas.jpg" alt="' +
+      escapeHtml(founderAlt) +
+      '" class="founder-photo" />' +
+      "</figure>" +
+      '<div class="founder-socials" aria-label="' +
+      escapeHtml(socialsAria) +
+      '">' +
+      '<a href="https://www.instagram.com/leventefarkas_/" id="founder-instagram-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @leventefarkas_" title="Instagram">' +
+      renderInstagramLogoSvg() +
+      "</a>" +
+      '<a href="https://www.linkedin.com/in/levente-farkas-700027391/" id="founder-linkedin-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Levente Farkas" title="LinkedIn">' +
+      renderLinkedInLogoSvg() +
+      "</a>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
       '<div class="story-prose">' +
       storyHtml +
       "</div>" +
@@ -406,8 +469,8 @@
     var heading = isAll ? t.allTab : catObj[state.lang].name;
     var description = isAll
       ? state.lang === "hu"
-        ? "A Levi's kitchen teljes gyűjteménye: friss wrapek, szárnyasok, sovány marhahúsok, négy évszakra hangolt szezonális fogások, tálak, tojásos és tésztás ételek, edzés utáni tányérok, hétköznapi kedvencek és egészséges desszertek."
-        : "Every healthy home-made recipe in Levi's kitchen — spanning fresh wraps, clean poultry, lean beef, four-season harvest plates, grain & fish bowls, egg and pasta dishes, post-workout meals, everyday classics, and wholesome desserts."
+        ? "A Levi's kitchen teljes gyűjteménye: friss wrapek, szárnyasok, sovány marhahúsok, négy évszakra hangolt szezonális fogások, tálak, tojásos és tésztás ételek, vegán fogások, edzés utáni tányérok, hétköznapi kedvencek és egészséges desszertek."
+        : "Every healthy home-made recipe in Levi's kitchen — spanning fresh wraps, clean poultry, lean beef, four-season harvest plates, grain & fish bowls, egg and pasta dishes, plant-based vegan meals, post-workout plates, everyday classics, and wholesome desserts."
       : catObj[state.lang].description;
 
     var categoryRecipes = isAll
@@ -458,6 +521,8 @@
       var copy = rec[state.lang];
       var catLabel = formatCategoryEyebrow(rec, t);
 
+      var veganCardTagClass = rec.category === "vegan" ? " card-category-tag--vegan" : "";
+
       cardsHtml +=
         '<a href="#recipe/' +
         escapeHtml(rec.id) +
@@ -471,7 +536,9 @@
         escapeHtml(copy.title) +
         '" />' +
         "</div>" +
-        '<span class="card-category-tag">' +
+        '<span class="card-category-tag' +
+        veganCardTagClass +
+        '">' +
         escapeHtml(catLabel) +
         "</span>" +
         '<h2 class="card-title">' +
@@ -497,10 +564,14 @@
         "</a>";
     }
 
+    var veganHeaderClass = state.activeCategory === "vegan" ? " category-header--vegan" : "";
+
     els.main.innerHTML =
       '<div class="view-fade">' +
       '<section class="container category-page">' +
-      '<header class="category-header">' +
+      '<header class="category-header' +
+      veganHeaderClass +
+      '">' +
       '<span class="eyebrow">Levi\'s kitchen</span>' +
       '<h1 class="category-title">' +
       escapeHtml(heading) +
@@ -670,7 +741,9 @@
       escapeHtml(t.backToCategory + " " + backName) +
       "</a>" +
       '<header class="recipe-header">' +
-      '<span class="eyebrow">' +
+      '<span class="eyebrow' +
+      (rec.category === "vegan" ? " eyebrow--vegan" : "") +
+      '">' +
       escapeHtml(formatCategoryEyebrow(rec, t)) +
       "</span>" +
       '<h1 class="recipe-title">' +

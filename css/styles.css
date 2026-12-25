@@ -19,6 +19,8 @@
 
   --accent-herb: hsl(138, 22%, 31%);
   --accent-herb-soft: hsla(138, 22%, 31%, 0.09);
+  --accent-vegan: hsl(142, 58%, 31%);
+  --accent-vegan-hover: hsl(142, 64%, 24%);
 
   --star-filled: hsl(35, 62%, 44%);
   --star-empty: hsl(34, 14%, 78%);
@@ -45,6 +47,8 @@
 
   --accent-herb: hsl(138, 26%, 64%);
   --accent-herb-soft: hsla(138, 26%, 64%, 0.12);
+  --accent-vegan: hsl(142, 58%, 58%);
+  --accent-vegan-hover: hsl(142, 68%, 68%);
 
   --star-filled: hsl(37, 64%, 61%);
   --star-empty: hsl(28, 9%, 27%);
@@ -416,6 +420,94 @@ main {
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: -0.02em;
+}
+
+.about-story-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.founder-card {
+  width: 100%;
+  max-width: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.founder-photo-wrap {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-photo);
+}
+
+.founder-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.founder-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.social-logo-link {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.social-logo-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 16px -6px hsla(28, 24%, 14%, 0.22);
+}
+
+.social-app-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Green Vegan Category Accent */
+.menu-tab--vegan,
+.menu-tab--vegan.is-active {
+  color: var(--accent-vegan);
+  font-weight: 600;
+}
+
+.menu-tab--vegan:hover {
+  color: var(--accent-vegan-hover);
+}
+
+.menu-tab--vegan::after {
+  background-color: var(--accent-vegan);
+}
+
+.directory-row--vegan .directory-name,
+.directory-row--vegan:hover .directory-arrow,
+.category-header--vegan .category-title,
+.category-header--vegan .eyebrow,
+.card-category-tag--vegan,
+.eyebrow--vegan {
+  color: var(--accent-vegan);
 }
 
 .story-prose {

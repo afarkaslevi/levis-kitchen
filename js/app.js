@@ -18,11 +18,13 @@
   var state = {
     lang: getInitialLang(),
     theme: getInitialTheme(),
-    view: "about", // 'about' | 'category' | 'recipe'
+    view: "about", // 'about' | 'category' | 'recipe' | 'search'
     activeCategory: "wraps", // category id or 'all'
     activeSeason: "all", // 'all' | 'spring' | 'summer' | 'autumn' | 'winter'
     activeRecipeId: null,
     lastCategoryBeforeRecipe: "wraps",
+    searchQuery: "",
+    hashBeforeSearch: "#about",
     servingsMap: {}, // recipeId -> servings number
     checkedIngredients: {}, // recipeId:idx -> bool
     completedSteps: {} // recipeId:secIdx:stepIdx -> bool
@@ -34,7 +36,9 @@
     langBtnEn: document.getElementById("lang-btn-en"),
     langBtnHu: document.getElementById("lang-btn-hu"),
     themeBtn: document.getElementById("theme-toggle-btn"),
-    footerTagline: document.getElementById("footer-tagline")
+    footerTagline: document.getElementById("footer-tagline"),
+    searchInput: document.getElementById("recipe-search-input"),
+    searchClear: document.getElementById("recipe-search-clear")
   };
 
   function getInitialLang() {
@@ -62,6 +66,118 @@
 
   function padTwo(n) {
     return n < 10 ? "0" + n : String(n);
+  }
+
+  function normalizeText(str) {
+    var s = String(str || "").toLowerCase();
+    if (typeof s.normalize === "function") {
+      s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    return s;
+  }
+
+  function searchRecipes(rawQuery) {
+    var trimmed = String(rawQuery || "").trim();
+    if (!trimmed) return [];
+
+    var fullNorm = normalizeText(trimmed);
+    var tokens = fullNorm.split(/[\s,;]+/).filter(Boolean);
+    if (!tokens.length) return [];
+
+    var activeLang = state.lang;
+    var otherLang = activeLang === "en" ? "hu" : "en";
+    var results = [];
+
+    for (var i = 0; i < DATA.recipes.length; i++) {
+      var rec = DATA.recipes[i];
+      var copy = rec[activeLang];
+      var otherCopy = rec[otherLang];
+      var catObj = findCategory(rec.category);
+      var catActive = catObj ? normalizeText(catObj[activeLang].name) : "";
+      var catOther = catObj ? normalizeText(catObj[otherLang].name) : "";
+
+      var titleActive = normalizeText(copy.title);
+      var titleOther = normalizeText(otherCopy.title);
+      var excerptActive = normalizeText(copy.excerpt);
+      var highlightsActive = normalizeText((copy.highlights || []).join(" "));
+
+      var ingActiveNorms = [];
+      var ingOtherNorms = [];
+      for (var k = 0; k < copy.ingredients.length; k++) {
+        ingActiveNorms.push(normalizeText(copy.ingredients[k].name));
+      }
+      for (var m = 0; m < otherCopy.ingredients.length; m++) {
+        ingOtherNorms.push(normalizeText(otherCopy.ingredients[m].name));
+      }
+
+      var corpus =
+        titleActive +
+        " " +
+        titleOther +
+        " " +
+        excerptActive +
+        " " +
+        highlightsActive +
+        " " +
+        catActive +
+        " " +
+        catOther +
+        " " +
+        ingActiveNorms.join(" ") +
+        " " +
+        ingOtherNorms.join(" ");
+
+      var allMatched = true;
+      for (var tIdx = 0; tIdx < tokens.length; tIdx++) {
+        if (corpus.indexOf(tokens[tIdx]) === -1) {
+          allMatched = false;
+          break;
+        }
+      }
+      if (!allMatched) continue;
+
+      var score = 0;
+      if (titleActive.indexOf(fullNorm) !== -1) score += 100;
+      else if (titleOther.indexOf(fullNorm) !== -1) score += 60;
+
+      var matchedIngredients = [];
+      for (var ti = 0; ti < tokens.length; ti++) {
+        var tok = tokens[ti];
+        if (titleActive.indexOf(tok) !== -1) score += 32;
+        else if (titleOther.indexOf(tok) !== -1) score += 18;
+        if (catActive.indexOf(tok) !== -1 || catOther.indexOf(tok) !== -1) score += 10;
+        if (excerptActive.indexOf(tok) !== -1 || highlightsActive.indexOf(tok) !== -1) score += 8;
+      }
+
+      for (var ii = 0; ii < copy.ingredients.length; ii++) {
+        var ingNorm = ingActiveNorms[ii];
+        var otherIngNorm = ii < ingOtherNorms.length ? ingOtherNorms[ii] : "";
+        var ingHit = false;
+        for (var tk = 0; tk < tokens.length; tk++) {
+          if (ingNorm.indexOf(tokens[tk]) !== -1) {
+            score += 22;
+            ingHit = true;
+          } else if (otherIngNorm && otherIngNorm.indexOf(tokens[tk]) !== -1) {
+            score += 15;
+            ingHit = true;
+          }
+        }
+        if (ingHit && matchedIngredients.length < 3) {
+          matchedIngredients.push(copy.ingredients[ii].name);
+        }
+      }
+
+      results.push({
+        recipe: rec,
+        score: score,
+        matchedIngredients: matchedIngredients
+      });
+    }
+
+    results.sort(function (a, b) {
+      return b.score - a.score;
+    });
+    return results;
   }
 
   /* ------------------------------------------------------------------------
@@ -134,7 +250,13 @@
      ------------------------------------------------------------------------ */
   function parseHash() {
     var raw = (window.location.hash || "").replace(/^#/, "").trim();
-    if (!raw || raw === "about") {
+
+    if (raw === "search") {
+      if (state.searchQuery.trim()) {
+        state.view = "search";
+        state.activeRecipeId = null;
+        return;
+      }
       state.view = "about";
       state.activeRecipeId = null;
       return;
@@ -148,6 +270,15 @@
         state.activeRecipeId = found.id;
         return;
       }
+    }
+
+    // Navigating to About or any Category clears active search query
+    state.searchQuery = "";
+
+    if (!raw || raw === "about") {
+      state.view = "about";
+      state.activeRecipeId = null;
+      return;
     }
 
     if (raw.indexOf("seasonal/") === 0) {
@@ -222,6 +353,19 @@
       els.langBtnEn.parentElement.setAttribute("aria-label", t.langSelectorAria);
     }
 
+    if (els.searchInput) {
+      els.searchInput.setAttribute("placeholder", t.searchPlaceholder);
+      els.searchInput.setAttribute("aria-label", t.searchAria);
+      if (document.activeElement !== els.searchInput && els.searchInput.value !== state.searchQuery) {
+        els.searchInput.value = state.searchQuery;
+      }
+    }
+    if (els.searchClear) {
+      els.searchClear.setAttribute("aria-label", t.clearSearchAria);
+      els.searchClear.setAttribute("title", t.clearSearchAria);
+      els.searchClear.hidden = !state.searchQuery.trim();
+    }
+
     var themeLabel = state.theme === "dark" ? t.themeToLight : t.themeToDark;
     els.themeBtn.setAttribute("aria-label", themeLabel);
     els.themeBtn.setAttribute("title", themeLabel);
@@ -231,11 +375,17 @@
     els.menuTabs.setAttribute("aria-label", t.navAria);
 
     var activeTabId = "about";
-    if (state.view === "category") {
+    if (state.view === "search") {
+      activeTabId = "";
+    } else if (state.view === "category") {
       activeTabId = state.activeCategory;
     } else if (state.view === "recipe" && state.activeRecipeId) {
-      var rec = findRecipe(state.activeRecipeId);
-      activeTabId = state.lastCategoryBeforeRecipe === "all" ? "all" : (rec ? rec.category : "about");
+      if (state.lastCategoryBeforeRecipe === "search" && state.searchQuery.trim()) {
+        activeTabId = "";
+      } else {
+        var rec = findRecipe(state.activeRecipeId);
+        activeTabId = state.lastCategoryBeforeRecipe === "all" ? "all" : (rec ? rec.category : "about");
+      }
     }
 
     var tabsHtml =
@@ -602,6 +752,115 @@
   }
 
   /* ------------------------------------------------------------------------
+     View 2b: Live Dish & Ingredient Search Results View
+     ------------------------------------------------------------------------ */
+  function renderSearchView() {
+    var t = DATA.ui[state.lang];
+    var query = state.searchQuery.trim();
+    var matches = searchRecipes(query);
+
+    var countDesc =
+      matches.length === 1
+        ? t.searchCountOne
+        : t.searchCountMany.replace("{count}", String(matches.length));
+
+    var bodyHtml = "";
+    if (matches.length === 0) {
+      bodyHtml =
+        '<div class="search-empty-state">' +
+        '<h2 class="search-empty-title">' +
+        escapeHtml(t.searchNoResultsTitle) +
+        "</h2>" +
+        '<p class="search-empty-hint">' +
+        escapeHtml(t.searchNoResultsHint) +
+        "</p>" +
+        '<button type="button" class="search-reset-btn" data-clear-search="true">' +
+        escapeHtml(t.clearSearchAction) +
+        "</button>" +
+        "</div>";
+    } else {
+      var cardsHtml = "";
+      for (var i = 0; i < matches.length; i++) {
+        var item = matches[i];
+        var rec = item.recipe;
+        var copy = rec[state.lang];
+        var catLabel = formatCategoryEyebrow(rec, t);
+        var veganCardTagClass = rec.category === "vegan" ? " card-category-tag--vegan" : "";
+
+        var matchedIngHtml = "";
+        if (item.matchedIngredients.length > 0) {
+          matchedIngHtml =
+            '<p class="card-matched-ingredients"><strong>' +
+            escapeHtml(t.matchedIngredientsPrefix) +
+            "</strong> " +
+            escapeHtml(item.matchedIngredients.join(" · ")) +
+            "</p>";
+        }
+
+        cardsHtml +=
+          '<a href="#recipe/' +
+          escapeHtml(rec.id) +
+          '" id="recipe-card-' +
+          escapeHtml(rec.id) +
+          '" class="recipe-card">' +
+          '<div class="card-image-wrap">' +
+          '<img src="' +
+          escapeHtml(rec.image) +
+          '" alt="' +
+          escapeHtml(copy.title) +
+          '" />' +
+          "</div>" +
+          '<span class="card-category-tag' +
+          veganCardTagClass +
+          '">' +
+          escapeHtml(catLabel) +
+          "</span>" +
+          '<h2 class="card-title">' +
+          escapeHtml(copy.title) +
+          "</h2>" +
+          '<p class="card-excerpt">' +
+          escapeHtml(copy.excerpt) +
+          "</p>" +
+          matchedIngHtml +
+          '<div class="card-meta">' +
+          '<span class="time-pill">' +
+          renderClockIcon() +
+          "<span>" +
+          rec.totalMinutes +
+          " " +
+          escapeHtml(t.minUnit) +
+          "</span>" +
+          "</span>" +
+          '<div class="card-meta-group">' +
+          renderFiveStars(rec.complexity, t.complexityLabel) +
+          renderThreeDollars(rec.price, t.priceLabel) +
+          "</div>" +
+          "</div>" +
+          "</a>";
+      }
+      bodyHtml = '<div class="recipes-grid">' + cardsHtml + "</div>";
+    }
+
+    els.main.innerHTML =
+      '<div class="view-fade">' +
+      '<section class="container category-page">' +
+      '<header class="category-header">' +
+      '<span class="eyebrow">' +
+      escapeHtml(t.searchEyebrow) +
+      "</span>" +
+      '<h1 class="category-title">' +
+      escapeHtml(t.searchHeadingPrefix + " “" + query + "”") +
+      "</h1>" +
+      '<p class="category-description">' +
+      escapeHtml(countDesc) +
+      "</p>" +
+      "</header>" +
+      bodyHtml +
+      "</section>" +
+      "</div>";
+  }
+
+  /* ------------------------------------------------------------------------
      View 3: Detailed Single Recipe View
      ------------------------------------------------------------------------ */
   function renderRecipeView() {
@@ -614,13 +873,19 @@
     var t = DATA.ui[state.lang];
     var copy = rec[state.lang];
     var catObj = findCategory(rec.category);
-    var backTarget =
-      state.lastCategoryBeforeRecipe === "all"
+    var fromSearch = state.lastCategoryBeforeRecipe === "search" && !!state.searchQuery.trim();
+    var backTarget = fromSearch
+      ? "search"
+      : state.lastCategoryBeforeRecipe === "all"
         ? "all"
         : rec.category === "seasonal" && state.activeSeason !== "all"
           ? "seasonal/" + state.activeSeason
           : rec.category;
-    var backName = state.lastCategoryBeforeRecipe === "all" ? t.allTab : catObj[state.lang].name;
+    var backName = fromSearch
+      ? t.backToSearch
+      : state.lastCategoryBeforeRecipe === "all"
+        ? t.allTab
+        : catObj[state.lang].name;
 
     var currentServings = state.servingsMap[rec.id] || rec.defaultServings;
     var ratio = currentServings / rec.defaultServings;
@@ -895,8 +1160,52 @@
       renderAboutView();
     } else if (state.view === "category") {
       renderCategoryView();
+    } else if (state.view === "search") {
+      renderSearchView();
     } else if (state.view === "recipe") {
       renderRecipeView();
+    }
+  }
+
+  function clearSearchAndRestore(focusInput) {
+    state.searchQuery = "";
+    if (els.searchInput) {
+      els.searchInput.value = "";
+      if (focusInput) els.searchInput.focus();
+    }
+    if (els.searchClear) {
+      els.searchClear.hidden = true;
+    }
+    var targetHash =
+      state.hashBeforeSearch && state.hashBeforeSearch !== "#search" ? state.hashBeforeSearch : "#about";
+    if (window.location.hash !== targetHash) {
+      history.replaceState(null, "", targetHash);
+    }
+    parseHash();
+    renderApp();
+  }
+
+  function handleSearchInput() {
+    var val = els.searchInput ? els.searchInput.value : "";
+    state.searchQuery = val;
+    if (els.searchClear) {
+      els.searchClear.hidden = !val.trim();
+    }
+
+    if (val.trim().length > 0) {
+      if (state.view !== "search" && (window.location.hash || "#about") !== "#search") {
+        state.hashBeforeSearch = window.location.hash || "#about";
+      }
+      state.view = "search";
+      state.activeRecipeId = null;
+      state.lastCategoryBeforeRecipe = "search";
+      if (window.location.hash !== "#search") {
+        history.replaceState(null, "", "#search");
+      }
+      renderChrome();
+      renderSearchView();
+    } else {
+      clearSearchAndRestore(true);
     }
   }
 
@@ -929,7 +1238,29 @@
     toggleTheme();
   });
 
+  if (els.searchInput) {
+    els.searchInput.addEventListener("input", handleSearchInput);
+    els.searchInput.addEventListener("keydown", function (evt) {
+      if (evt.key === "Escape" && state.searchQuery) {
+        evt.preventDefault();
+        clearSearchAndRestore(true);
+      }
+    });
+  }
+
+  if (els.searchClear) {
+    els.searchClear.addEventListener("click", function () {
+      clearSearchAndRestore(true);
+    });
+  }
+
   els.main.addEventListener("click", function (evt) {
+    var clearSearchBtn = evt.target.closest("[data-clear-search]");
+    if (clearSearchBtn) {
+      clearSearchAndRestore(true);
+      return;
+    }
+
     var servingBtn = evt.target.closest("[data-serving-delta]");
     if (servingBtn && state.activeRecipeId) {
       var rec = findRecipe(state.activeRecipeId);

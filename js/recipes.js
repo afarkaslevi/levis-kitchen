@@ -89,7 +89,20 @@ window.LEVIS_KITCHEN_DATA = {
         summer: "Summer",
         autumn: "Autumn",
         winter: "Winter"
-      }
+      },
+      searchPlaceholder: "Search dishes or ingredients…",
+      searchAria: "Search dishes or ingredients",
+      clearSearchAria: "Clear search",
+      searchEyebrow: "Recipe & Ingredient Search",
+      searchHeadingPrefix: "Results for",
+      searchCountOne: "1 matching recipe",
+      searchCountMany: "{count} matching recipes",
+      searchNoResultsTitle: "No dishes matched your search",
+      searchNoResultsHint:
+        "Try another dish name or ingredient — for example chicken, avocado, tofu, garlic, pasta, or sweet potato.",
+      clearSearchAction: "Clear search",
+      matchedIngredientsPrefix: "Ingredients:",
+      backToSearch: "Search results"
     },
 
     hu: {
@@ -176,7 +189,20 @@ window.LEVIS_KITCHEN_DATA = {
         summer: "Nyár",
         autumn: "Ősz",
         winter: "Tél"
-      }
+      },
+      searchPlaceholder: "Keresés ételre vagy hozzávalóra…",
+      searchAria: "Keresés ételre vagy hozzávalóra",
+      clearSearchAria: "Keresés törlése",
+      searchEyebrow: "Étel- és hozzávalókereső",
+      searchHeadingPrefix: "Találatok erre:",
+      searchCountOne: "1 megfelelő recept",
+      searchCountMany: "{count} megfelelő recept",
+      searchNoResultsTitle: "Nincs a keresésnek megfelelő étel",
+      searchNoResultsHint:
+        "Próbálj más ételnevet vagy hozzávalót megadni — például csirke, avokádó, tofu, fokhagyma, tészta vagy édesburgonya.",
+      clearSearchAction: "Keresés törlése",
+      matchedIngredientsPrefix: "Hozzávalók:",
+      backToSearch: "Keresési találatok"
     }
   },
 

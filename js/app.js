@@ -442,7 +442,8 @@
           escapeHtml(t.seasons[sKey] + " (" + sCount + ")") +
           "</a>";
       }
-      seasonFilterHtml = '<div class="season-filter-bar" role="navigation" aria-label="Seasons">' + btnsHtml + "</div>";
+      var seasonsAria = state.lang === "hu" ? "Évszakok" : "Seasons";
+      seasonFilterHtml = '<div class="season-filter-bar" role="navigation" aria-label="' + seasonsAria + '">' + btnsHtml + "</div>";
 
       if (state.activeSeason !== "all") {
         recipes = categoryRecipes.filter(function (r) {

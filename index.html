@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levi's kitchen — Healthy Home-Made Recipes</title>
+  <meta
+    name="description"
+    content="Levi's kitchen is a minimalist bilingual (English & Hungarian) recipe collection dedicated to wholesome, healthy home-made meals with clear section timings, 5-star complexity, and 3-dollar ingredient cost ratings."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2325201b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f7f4ee' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('levis_kitchen_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var savedLang = localStorage.getItem('levis_kitchen_lang');
+        if (savedLang === 'hu' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#about" id="brand-home-link" class="brand-link" aria-label="Levi's kitchen">
+        Levi's kitchen
+      </a>
+
+      <nav id="category-menu-tabs" class="menu-tabs" role="navigation" aria-label="Recipe categories">
+        <!-- Rendered dynamically by app.js -->
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" id="lang-btn-en" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" id="lang-btn-hu" class="lang-btn" data-lang="hu">HU</button>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-btn"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >
+          <!-- Icon rendered by app.js -->
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" aria-live="polite">
+    <!-- Views rendered dynamically by app.js -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Levi's kitchen</span>
+      <span id="footer-tagline">Wholesome, unhurried home cooking.</span>
+    </div>
+  </footer>
+
+  <script src="./js/recipes.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

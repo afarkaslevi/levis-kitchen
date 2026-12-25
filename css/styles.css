@@ -1,0 +1,1244 @@
+/* ==========================================================================
+   Levi's kitchen — Minimalist Editorial Design System (Vanilla CSS)
+   Light & Dark Themes · Generous Negative Space · Zero Clutter
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-primary: hsl(40, 27%, 97%);
+  --bg-secondary: hsl(38, 22%, 93.5%);
+  --bg-elevated: hsl(40, 33%, 98.5%);
+  --bg-header: hsla(40, 27%, 97%, 0.88);
+
+  --text-primary: hsl(28, 18%, 13%);
+  --text-secondary: hsl(28, 10%, 38%);
+  --text-muted: hsl(28, 8%, 55%);
+
+  --border-subtle: hsl(36, 15%, 86%);
+  --border-strong: hsl(32, 14%, 74%);
+
+  --accent-herb: hsl(138, 22%, 31%);
+  --accent-herb-soft: hsla(138, 22%, 31%, 0.09);
+
+  --star-filled: hsl(35, 62%, 44%);
+  --star-empty: hsl(34, 14%, 78%);
+
+  --price-active: hsl(28, 18%, 14%);
+  --price-inactive: hsl(32, 10%, 76%);
+
+  --shadow-photo: 0 20px 44px -18px hsla(28, 24%, 14%, 0.11);
+  --shadow-hover: 0 26px 52px -18px hsla(28, 24%, 14%, 0.16);
+}
+
+[data-theme="dark"] {
+  --bg-primary: hsl(26, 11%, 9%);
+  --bg-secondary: hsl(26, 10%, 12.5%);
+  --bg-elevated: hsl(26, 10%, 14.5%);
+  --bg-header: hsla(26, 11%, 9%, 0.88);
+
+  --text-primary: hsl(38, 22%, 92%);
+  --text-secondary: hsl(35, 11%, 68%);
+  --text-muted: hsl(32, 8%, 49%);
+
+  --border-subtle: hsl(26, 9%, 19%);
+  --border-strong: hsl(28, 10%, 29%);
+
+  --accent-herb: hsl(138, 26%, 64%);
+  --accent-herb-soft: hsla(138, 26%, 64%, 0.12);
+
+  --star-filled: hsl(37, 64%, 61%);
+  --star-empty: hsl(28, 9%, 27%);
+
+  --price-active: hsl(38, 22%, 92%);
+  --price-inactive: hsl(28, 8%, 31%);
+
+  --shadow-photo: 0 22px 48px -18px hsla(0, 0%, 0%, 0.52);
+  --shadow-hover: 0 28px 58px -16px hsla(0, 0%, 0%, 0.68);
+}
+
+/* Typography & Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Subtle organic grain overlay for warm paper texture without clutter */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.022;
+  background-image: radial-gradient(var(--text-primary) 0.55px, transparent 0.55px);
+  background-size: 18px 18px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-herb);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Editorial Serif Headings */
+.serif {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+/* Layout Containers with Generous Breathing Room */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+/* ==========================================================================
+   Top Header & Menu Tabs
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 5.25rem;
+}
+
+.brand-link {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  padding-block: 0.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.brand-link:hover {
+  opacity: 0.72;
+}
+
+/* Category Menu Tabs */
+.menu-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2.2vw, 2.25rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.25rem;
+}
+
+.menu-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-tab {
+  position: relative;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  padding-block: 0.6rem;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.menu-tab:hover {
+  color: var(--text-primary);
+}
+
+.menu-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--text-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-tab.is-active {
+  color: var(--text-primary);
+}
+
+.menu-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Language & Theme Controls */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.22rem;
+  background-color: var(--bg-secondary);
+}
+
+.lang-btn {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.is-active {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.08);
+}
+
+.theme-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.22s ease, color 0.22s ease, transform 0.25s ease, background-color 0.22s ease;
+}
+
+.theme-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  transform: rotate(12deg);
+}
+
+.theme-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* ==========================================================================
+   Main Content Area & View Transitions
+   ========================================================================== */
+main {
+  flex: 1;
+}
+
+.view-fade {
+  animation: gentleFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Front Page (Initial "About the Page" View)
+   ========================================================================== */
+.about-hero {
+  padding-top: clamp(4rem, 10vh, 7.5rem);
+  padding-bottom: clamp(3.5rem, 8vh, 6rem);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-herb);
+  margin-bottom: 1.35rem;
+}
+
+.hero-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(3.1rem, 7vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.75rem;
+}
+
+.hero-lead {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.28rem, 2.3vw, 1.72rem);
+  line-height: 1.52;
+  color: var(--text-secondary);
+  max-width: 42rem;
+  margin-bottom: clamp(3rem, 7vh, 4.75rem);
+}
+
+.hero-figure {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: var(--shadow-photo);
+  background-color: var(--bg-secondary);
+  margin-bottom: clamp(4rem, 9vh, 6.5rem);
+}
+
+.hero-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Editorial Philosophy Split Section */
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding-block: clamp(3.5rem, 7vh, 5.5rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.story-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: var(--text-secondary);
+  max-width: 40rem;
+}
+
+/* Reading Guide: Timings, 5 Stars, 3 Dollar Signs */
+.guide-section {
+  padding-block: clamp(3.5rem, 7vh, 5.5rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.guide-header {
+  margin-bottom: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+.guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.guide-symbol {
+  min-height: 1.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.guide-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.guide-desc {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+/* Front Page Category Index */
+.category-directory {
+  padding-top: clamp(3.5rem, 7vh, 5.5rem);
+  padding-bottom: clamp(4.5rem, 9vh, 7rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.directory-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.directory-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.directory-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.directory-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  width: 100%;
+  transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+}
+
+.directory-row:first-child {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.directory-row:hover {
+  padding-left: 0.75rem;
+}
+
+.directory-row-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.directory-index {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  min-width: 1.8rem;
+}
+
+.directory-name {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  letter-spacing: -0.015em;
+}
+
+.directory-note {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.directory-arrow {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.directory-row:hover .directory-arrow {
+  transform: translateX(5px);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Category Listing Page
+   ========================================================================== */
+.category-page {
+  padding-top: clamp(3.75rem, 8vh, 6.5rem);
+  padding-bottom: clamp(5rem, 10vh, 8rem);
+}
+
+.category-header {
+  max-width: 42rem;
+  margin-bottom: clamp(3.5rem, 8vh, 5.5rem);
+}
+
+.category-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.1rem;
+}
+
+.category-description {
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: clamp(2.25rem, 5vw, 4.5rem);
+  row-gap: clamp(3.75rem, 8vh, 6rem);
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  group: recipe;
+}
+
+.card-image-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-photo);
+  margin-bottom: 1.65rem;
+  transition: box-shadow 0.38s ease;
+}
+
+.card-image-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.recipe-card:hover .card-image-wrap {
+  box-shadow: var(--shadow-hover);
+}
+
+.recipe-card:hover .card-image-wrap img {
+  transform: scale(1.028);
+}
+
+.card-category-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-herb);
+  margin-bottom: 0.6rem;
+}
+
+.card-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.48rem, 2.3vw, 1.88rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.8rem;
+  transition: color 0.2s ease;
+}
+
+.card-excerpt {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin-bottom: 1.45rem;
+}
+
+.card-meta {
+  margin-top: auto;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.card-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   5-Star Complexity & 3-Dollar Price Indicators
+   ========================================================================== */
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+.star-icon {
+  width: 0.96rem;
+  height: 0.96rem;
+  flex-shrink: 0;
+}
+
+.star-icon.is-filled {
+  color: var(--star-filled);
+}
+
+.star-icon.is-empty {
+  color: var(--star-empty);
+}
+
+.rating-dollars {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.dollar-sign.is-active {
+  color: var(--price-active);
+}
+
+.dollar-sign.is-inactive {
+  color: var(--price-inactive);
+}
+
+.time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.time-pill svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Single Recipe Editorial Page
+   ========================================================================== */
+.recipe-detail {
+  padding-top: clamp(2.75rem, 6vh, 4.75rem);
+  padding-bottom: clamp(5rem, 11vh, 8.5rem);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: clamp(2rem, 5vh, 3.25rem);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.back-btn:hover {
+  color: var(--text-primary);
+  transform: translateX(-3px);
+}
+
+.recipe-header {
+  max-width: 48rem;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.recipe-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.65rem;
+}
+
+/* Key Metrics Strip (Total Time, 5-Star Complexity, 3-$ Price) */
+.recipe-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: 1.55rem;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: clamp(2.75rem, 6vh, 4.25rem);
+}
+
+.metric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.metric-caption {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Hero Photograph + Detailed Description */
+.recipe-intro-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: clamp(2.25rem, 5.5vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(3.5rem, 8vh, 5.5rem);
+}
+
+.recipe-photo-frame {
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-photo);
+}
+
+.recipe-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.recipe-description-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.recipe-description-heading {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent-herb);
+}
+
+.recipe-description-text {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.16rem;
+  line-height: 1.76;
+  color: var(--text-primary);
+}
+
+.recipe-description-secondary {
+  font-size: 0.98rem;
+  line-height: 1.82;
+  color: var(--text-secondary);
+}
+
+.nutrition-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.highlight-tag {
+  font-size: 0.77rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background-color: var(--accent-herb-soft);
+  color: var(--accent-herb);
+}
+
+/* Section Time Breakdown Strip */
+.section-times-overview {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(3.5rem, 8vh, 5.75rem);
+}
+
+.section-times-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.section-times-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.section-times-total {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.section-times-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+.section-time-item {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.section-time-num {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-herb);
+}
+
+.section-time-name {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.section-time-duration {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+}
+
+/* Two-Column Cooking Body: Ingredients + Step-by-Step Timed Sections */
+.recipe-body-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) 1.45fr;
+  gap: clamp(2.75rem, 6.5vw, 6rem);
+  align-items: start;
+}
+
+.ingredients-panel {
+  position: sticky;
+  top: 7.25rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.35rem;
+}
+
+.panel-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.panel-time-note {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Servings Scaler */
+.servings-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.servings-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.serving-step-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.serving-step-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.servings-count {
+  font-weight: 600;
+  min-width: 1.3rem;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.ingredients-hint {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.ingredients-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.72rem;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.22s ease;
+}
+
+.ingredient-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.ingredient-check {
+  width: 0.88rem;
+  height: 0.88rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: inline-block;
+  flex-shrink: 0;
+  transform: translateY(2px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ingredient-name {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: text-decoration 0.2s ease;
+}
+
+.ingredient-qty {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ingredient-item.is-checked {
+  opacity: 0.45;
+}
+
+.ingredient-item.is-checked .ingredient-check {
+  background-color: var(--accent-herb);
+  border-color: var(--accent-herb);
+}
+
+.ingredient-item.is-checked .ingredient-name {
+  text-decoration: line-through;
+}
+
+/* Step-by-Step Cooking Process Sections */
+.process-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.cooking-sections {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.75rem, 6vh, 4.25rem);
+  margin-top: 0.75rem;
+}
+
+.cooking-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cooking-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cooking-section-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.cooking-section-index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-herb);
+}
+
+.cooking-section-name {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.42rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.cooking-section-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.step-item.is-done {
+  opacity: 0.48;
+}
+
+.step-number {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.step-item.is-done .step-number {
+  color: var(--accent-herb);
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.step-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.step-heading {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.step-time {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.step-instruction {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Minimal Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 3rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-brand {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.85rem;
+    gap: 0.85rem 1.5rem;
+  }
+
+  .menu-tabs {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.55rem;
+    gap: 1.35rem;
+  }
+
+  .about-story,
+  .recipe-intro-grid,
+  .recipe-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredients-panel {
+    position: static;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .recipes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-metrics-bar {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .directory-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "levis-kitchen",
+  "version": "1.0.0",
+  "description": "Levi's kitchen — Minimalist bilingual (English & Hungarian) healthy home-made recipe website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

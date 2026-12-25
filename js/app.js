@@ -1,8 +1,9 @@
 /* ==========================================================================
    Levi's kitchen — Client Application Logic (Vanilla JS)
-   - Hash routing (#about, #wraps, #chicken, #beef, #seasonal, #bowls, #all, #recipe/<id>)
+   - Hash routing (#about, #<category>, #seasonal/<season>, #all, #recipe/<id>)
    - Bilingual toggle (EN / HU) persisted in localStorage
    - Light / Dark theme toggle persisted in localStorage
+   - Seasonal sub-filter (All / Spring / Summer / Autumn / Winter)
    - Interactive serving scaler & ingredient / step check-off
    ========================================================================== */
 
@@ -12,12 +13,14 @@
   var DATA = window.LEVIS_KITCHEN_DATA;
   var STORAGE_LANG_KEY = "levis_kitchen_lang";
   var STORAGE_THEME_KEY = "levis_kitchen_theme";
+  var VALID_SEASONS = ["all", "spring", "summer", "autumn", "winter"];
 
   var state = {
     lang: getInitialLang(),
     theme: getInitialTheme(),
     view: "about", // 'about' | 'category' | 'recipe'
     activeCategory: "wraps", // category id or 'all'
+    activeSeason: "all", // 'all' | 'spring' | 'summer' | 'autumn' | 'winter'
     activeRecipeId: null,
     lastCategoryBeforeRecipe: "wraps",
     servingsMap: {}, // recipeId -> servings number
@@ -55,6 +58,10 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function padTwo(n) {
+    return n < 10 ? "0" + n : String(n);
   }
 
   /* ------------------------------------------------------------------------
@@ -96,7 +103,6 @@
 
   function renderThemeIcon(theme) {
     if (theme === "dark") {
-      // Sun icon to switch back to light
       return (
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<circle cx="12" cy="12" r="4.5"></circle>' +
@@ -104,7 +110,6 @@
         "</svg>"
       );
     }
-    // Moon icon to switch to dark
     return (
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>' +
@@ -145,6 +150,16 @@
       }
     }
 
+    if (raw.indexOf("seasonal/") === 0) {
+      var subSeason = raw.slice("seasonal/".length);
+      state.view = "category";
+      state.activeCategory = "seasonal";
+      state.activeSeason = VALID_SEASONS.indexOf(subSeason) !== -1 ? subSeason : "all";
+      state.lastCategoryBeforeRecipe = "seasonal";
+      state.activeRecipeId = null;
+      return;
+    }
+
     if (raw === "all") {
       state.view = "category";
       state.activeCategory = "all";
@@ -157,6 +172,9 @@
     if (cat) {
       state.view = "category";
       state.activeCategory = cat.id;
+      if (cat.id === "seasonal") {
+        state.activeSeason = "all";
+      }
       state.lastCategoryBeforeRecipe = cat.id;
       state.activeRecipeId = null;
       return;
@@ -178,6 +196,15 @@
       if (DATA.recipes[i].id === id) return DATA.recipes[i];
     }
     return null;
+  }
+
+  function formatCategoryEyebrow(rec, t) {
+    var recCat = findCategory(rec.category);
+    var base = recCat ? recCat[state.lang].name : "";
+    if (rec.season && t.seasons && t.seasons[rec.season]) {
+      return base + " · " + t.seasons[rec.season];
+    }
+    return base;
   }
 
   /* ------------------------------------------------------------------------
@@ -203,7 +230,6 @@
     els.footerTagline.textContent = t.footerTagline;
     els.menuTabs.setAttribute("aria-label", t.navAria);
 
-    // Determine which menu tab should appear active
     var activeTabId = "about";
     if (state.view === "category") {
       activeTabId = state.activeCategory;
@@ -289,7 +315,7 @@
       var count = DATA.recipes.filter(function (r) {
         return r.category === cat.id;
       }).length;
-      var indexLabel = "0" + (c + 1);
+      var indexLabel = padTwo(c + 1);
 
       directoryRowsHtml +=
         '<a href="#' +
@@ -370,7 +396,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     View 2: Category Recipe Grid
+     View 2: Category Recipe Grid (+ Seasonal Sub-Filter)
      ------------------------------------------------------------------------ */
   function renderCategoryView() {
     var t = DATA.ui[state.lang];
@@ -380,22 +406,56 @@
     var heading = isAll ? t.allTab : catObj[state.lang].name;
     var description = isAll
       ? state.lang === "hu"
-        ? "A Levi's kitchen teljes gyűjteménye: friss wrapek, szárnyasok, sovány marhahúsok, szezonális zöldségételek és tápláló halas-gabonás tálak."
-        : "Every healthy home-made recipe in Levi's kitchen — spanning fresh wraps, clean poultry, lean beef, seasonal harvest plates, and restorative grain or fish bowls."
+        ? "A Levi's kitchen teljes gyűjteménye: friss wrapek, szárnyasok, sovány marhahúsok, négy évszakra hangolt szezonális fogások, tálak, tojásos és tésztás ételek, edzés utáni tányérok, hétköznapi kedvencek és egészséges desszertek."
+        : "Every healthy home-made recipe in Levi's kitchen — spanning fresh wraps, clean poultry, lean beef, four-season harvest plates, grain & fish bowls, egg and pasta dishes, post-workout meals, everyday classics, and wholesome desserts."
       : catObj[state.lang].description;
 
-    var recipes = isAll
+    var categoryRecipes = isAll
       ? DATA.recipes
       : DATA.recipes.filter(function (r) {
           return r.category === state.activeCategory;
         });
 
+    var seasonFilterHtml = "";
+    var recipes = categoryRecipes;
+
+    if (state.activeCategory === "seasonal" && t.seasons) {
+      var seasonOrder = ["all", "spring", "summer", "autumn", "winter"];
+      var btnsHtml = "";
+      for (var s = 0; s < seasonOrder.length; s++) {
+        var sKey = seasonOrder[s];
+        var sCount =
+          sKey === "all"
+            ? categoryRecipes.length
+            : categoryRecipes.filter(function (r) {
+                return r.season === sKey;
+              }).length;
+        var href = sKey === "all" ? "#seasonal" : "#seasonal/" + sKey;
+        btnsHtml +=
+          '<a href="' +
+          href +
+          '" id="season-tab-' +
+          sKey +
+          '" class="season-filter-btn ' +
+          (state.activeSeason === sKey ? "is-active" : "") +
+          '">' +
+          escapeHtml(t.seasons[sKey] + " (" + sCount + ")") +
+          "</a>";
+      }
+      seasonFilterHtml = '<div class="season-filter-bar" role="navigation" aria-label="Seasons">' + btnsHtml + "</div>";
+
+      if (state.activeSeason !== "all") {
+        recipes = categoryRecipes.filter(function (r) {
+          return r.season === state.activeSeason;
+        });
+      }
+    }
+
     var cardsHtml = "";
     for (var i = 0; i < recipes.length; i++) {
       var rec = recipes[i];
       var copy = rec[state.lang];
-      var recCat = findCategory(rec.category);
-      var catLabel = recCat ? recCat[state.lang].name : "";
+      var catLabel = formatCategoryEyebrow(rec, t);
 
       cardsHtml +=
         '<a href="#recipe/' +
@@ -447,6 +507,7 @@
       '<p class="category-description">' +
       escapeHtml(description) +
       "</p>" +
+      seasonFilterHtml +
       "</header>" +
       '<div class="recipes-grid">' +
       cardsHtml +
@@ -468,30 +529,32 @@
     var t = DATA.ui[state.lang];
     var copy = rec[state.lang];
     var catObj = findCategory(rec.category);
-    var backTarget = state.lastCategoryBeforeRecipe === "all" ? "all" : rec.category;
+    var backTarget =
+      state.lastCategoryBeforeRecipe === "all"
+        ? "all"
+        : rec.category === "seasonal" && state.activeSeason !== "all"
+          ? "seasonal/" + state.activeSeason
+          : rec.category;
     var backName = state.lastCategoryBeforeRecipe === "all" ? t.allTab : catObj[state.lang].name;
 
     var currentServings = state.servingsMap[rec.id] || rec.defaultServings;
     var ratio = currentServings / rec.defaultServings;
 
-    // Description paragraphs
     var descHtml = "";
     for (var d = 0; d < copy.description.length; d++) {
       var cls = d === 0 ? "recipe-description-text" : "recipe-description-secondary";
       descHtml += '<p class="' + cls + '">' + escapeHtml(copy.description[d]) + "</p>";
     }
 
-    // Nutritional / dietary tags
     var tagsHtml = "";
     for (var h = 0; h < copy.highlights.length; h++) {
       tagsHtml += '<span class="highlight-tag">' + escapeHtml(copy.highlights[h]) + "</span>";
     }
 
-    // Section Time Breakdown Track
     var sectionTrackHtml = "";
     for (var s = 0; s < copy.sections.length; s++) {
       var sec = copy.sections[s];
-      var secNum = "0" + (s + 1);
+      var secNum = padTwo(s + 1);
       sectionTrackHtml +=
         '<div class="section-time-item">' +
         '<span class="section-time-num">' +
@@ -508,7 +571,6 @@
         "</div>";
     }
 
-    // Ingredients List
     var ingredientsHtml = "";
     for (var ingIdx = 0; ingIdx < copy.ingredients.length; ingIdx++) {
       var ing = copy.ingredients[ingIdx];
@@ -534,19 +596,18 @@
         "</li>";
     }
 
-    // Step-by-Step Cooking Process Grouped by Timed Sections
     var globalStepNum = 1;
     var cookingSectionsHtml = "";
     for (var cs = 0; cs < copy.sections.length; cs++) {
       var cSec = copy.sections[cs];
-      var cSecNum = "0" + (cs + 1);
+      var cSecNum = padTwo(cs + 1);
       var stepsHtml = "";
 
       for (var st = 0; st < cSec.steps.length; st++) {
         var step = cSec.steps[st];
         var stepKey = rec.id + ":" + cs + ":" + st;
         var isDone = !!state.completedSteps[stepKey];
-        var displayNum = globalStepNum < 10 ? "0" + globalStepNum : String(globalStepNum);
+        var displayNum = padTwo(globalStepNum);
         globalStepNum++;
 
         stepsHtml +=
@@ -609,7 +670,7 @@
       "</a>" +
       '<header class="recipe-header">' +
       '<span class="eyebrow">' +
-      escapeHtml(catObj[state.lang].name) +
+      escapeHtml(formatCategoryEyebrow(rec, t)) +
       "</span>" +
       '<h1 class="recipe-title">' +
       escapeHtml(copy.title) +
@@ -769,7 +830,6 @@
     renderChrome();
   }
 
-  // Header controls
   els.langBtnEn.addEventListener("click", function () {
     setLanguage("en");
   });
@@ -782,7 +842,6 @@
     toggleTheme();
   });
 
-  // Delegated recipe interactions (servings scaler, ingredient toggle, step toggle)
   els.main.addEventListener("click", function (evt) {
     var servingBtn = evt.target.closest("[data-serving-delta]");
     if (servingBtn && state.activeRecipeId) {
@@ -832,14 +891,19 @@
     var prevView = state.view;
     var prevRecipe = state.activeRecipeId;
     var prevCat = state.activeCategory;
+    var prevSeason = state.activeSeason;
     parseHash();
     renderApp();
-    if (prevView !== state.view || prevRecipe !== state.activeRecipeId || prevCat !== state.activeCategory) {
+    if (
+      prevView !== state.view ||
+      prevRecipe !== state.activeRecipeId ||
+      prevCat !== state.activeCategory ||
+      prevSeason !== state.activeSeason
+    ) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   });
 
-  // Boot
   parseHash();
   renderApp();
 })();

@@ -22,7 +22,7 @@ window.LEVIS_KITCHEN_DATA = {
       storyHeading: "About this page",
       storyParagraphs: [
         "Levi's kitchen was created with a simple conviction: eating well at home does not require complicated gadgets, ultra-processed shortcuts, or cluttered pages full of distractions. It starts with fresh vegetables, clean proteins, whole grains, herbs, and calm attention at the stove.",
-        "Every dish in this collection is tested for balanced everyday nutrition and genuine flavour. Use the category tabs in the top menu to explore light wraps, wholesome chicken and lean beef dishes, vibrant seasonal plates, and nourishing grain or fish bowls.",
+        "Every dish in this collection is tested for balanced everyday nutrition and genuine flavour. Use the category tabs in the top menu to explore light wraps, wholesome chicken and lean beef dishes, four-season plates, grain and fish bowls, egg and pasta dishes, post-workout recovery meals, dependable everyday classics, and naturally sweetened desserts.",
         "Each recipe gives you a clear photograph, a detailed culinary description, exact ingredients, and a structured step-by-step cooking process where every single section carries its own time."
       ],
 
@@ -82,7 +82,14 @@ window.LEVIS_KITCHEN_DATA = {
       processTitle: "Cooking Process",
       processSubtitle: "Step by step — tap a step to mark complete",
       sectionPrefix: "Section",
-      minUnit: "min"
+      minUnit: "min",
+      seasons: {
+        all: "All Seasons",
+        spring: "Spring",
+        summer: "Summer",
+        autumn: "Autumn",
+        winter: "Winter"
+      }
     },
 
     hu: {
@@ -102,7 +109,7 @@ window.LEVIS_KITCHEN_DATA = {
       storyHeading: "Az oldalról",
       storyParagraphs: [
         "A Levi's kitchen egy egyszerű meggyőződésből született: az egészséges otthoni főzéshez nincs szükség bonyolult konyhai gépekre, félkész alapanyagokra vagy zsúfolt, reklámokkal teli receptoldalakra. Minden a friss zöldségeknél, minőségi fehérjéknél, teljes értékű gabonáknál és a fűszerek tiszta ízénél kezdődik.",
-        "Az itt szereplő ételek mindegyike a kiegyensúlyozott mindennapi táplálkozást és a valódi, házias ízeket szolgálja. A felső menüsáv füleivel könnyedén válogathatsz a könnyű wrapek, szaftos csirke- és sovány marhahúsos fogások, szezonális kedvencek, valamint tápláló tálak és halételek között.",
+        "Az itt szereplő ételek mindegyike a kiegyensúlyozott mindennapi táplálkozást és a valódi, házias ízeket szolgálja. A felső menüsáv füleivel könnyedén válogathatsz a könnyű wrapek, szaftos csirke- és sovány marhahúsos fogások, négy évszakra bontott szezonális ételek, tálak, tojásos és tésztás fogások, edzés utáni tányérok, hétköznapi kedvencek és egészséges desszertek között.",
         "Minden recepthez étvágygerjesztő fotó, részletes leírás, pontos hozzávalólista és szakaszokra bontott, lépésről lépésre követhető elkészítési folyamat tartozik — minden egyes szakasz pontos időtartamával."
       ],
 
@@ -162,7 +169,14 @@ window.LEVIS_KITCHEN_DATA = {
       processTitle: "Elkészítés menete",
       processSubtitle: "Lépésről lépésre — kattints a lépésre, ha elkészültél vele",
       sectionPrefix: "Szakasz",
-      minUnit: "perc"
+      minUnit: "perc",
+      seasons: {
+        all: "Összes évszak",
+        spring: "Tavasz",
+        summer: "Nyár",
+        autumn: "Ősz",
+        winter: "Tél"
+      }
     }
   },
 
@@ -211,12 +225,12 @@ window.LEVIS_KITCHEN_DATA = {
       en: {
         name: "Seasonal",
         description:
-          "Earth-forward plates celebrating peak-harvest vegetables, forest mushrooms, and heirloom lentils — comforting warmth anchored in natural plant fibre."
+          "Fourteen harvest-driven plates across spring, summer, autumn, and winter — celebrating peak-season produce from young spring greens and sun-ripened tomatoes to autumn mushrooms and winter roots."
       },
       hu: {
         name: "Szezonális",
         description:
-          "A természet ritmusát követő fogások sült sütőtökkel, erdei gombákkal és nemes lencsével — melengető, rostban gazdag házi ízek."
+          "Tizennégy évszakhoz hangolt fogás tavaszra, nyárra, őszre és télre — a zsenge tavaszi zöldektől és napérlelte paradicsomtól az őszi erdei gombákig és téli gyökérzöldségekig."
       }
     },
     {
@@ -224,12 +238,77 @@ window.LEVIS_KITCHEN_DATA = {
       en: {
         name: "Bowls & Fish",
         description:
-          "Omega-rich wild fish, toasted ancient grains, crisp greens, and silky poached eggs composed in calm, restorative single-bowl meals."
+          "Omega-rich seafood, crispy plant proteins, toasted ancient grains, and vibrant vegetables composed in calm, restorative single-bowl meals."
       },
       hu: {
         name: "Tálak & Hal",
         description:
-          "Omega-zsírsavakban gazdag halak, pirított ősi gabonák, zsenge zöldek és lágy buggyantott tojás harmonikus, tápláló egytálkompozíciókban."
+          "Omega-zsírsavakban gazdag halak és tenger gyümölcsei, ropogós növényi fehérjék és pirított ősi gabonák harmonikus, tápláló egytálkompozíciókban."
+      }
+    },
+    {
+      id: "egg",
+      en: {
+        name: "Egg",
+        description:
+          "Pasture-raised eggs cooked gently in herb-filled skillets, golden oven frittatas, garlicky yoghurt beds, and tender French omelettes for any hour of the day."
+      },
+      hu: {
+        name: "Tojás",
+        description:
+          "Szabadtartású tojásból készült zöldfűszeres serpenyős ételek, aranyló sütőben sült frittaták, fokhagymás-joghurtos buggyantott tojások és lágy omlettek a nap bármely szakára."
+      }
+    },
+    {
+      id: "pasta",
+      en: {
+        name: "Pasta",
+        description:
+          "Whole-wheat and legume pastas tossed with blistered vegetables, silky vegetable sauces, toasted nuts, and bright citrus — light, vibrant comfort without heaviness."
+      },
+      hu: {
+        name: "Tészta",
+        description:
+          "Teljes kiőrlésű és hüvelyes alapú tészták sült zöldségekkel, selymes zöldségmártásokkal, pirított magvakkal és friss citrussal — könnyed, elnehezülés nélküli kényeztetés."
+      }
+    },
+    {
+      id: "after-workout",
+      en: {
+        name: "After Workout",
+        description:
+          "Purpose-built recovery meals pairing 35–45 g of clean complete protein with smart glycogen-replenishing complex carbohydrates, electrolytes, and anti-inflammatory fats."
+      },
+      hu: {
+        name: "Edzés után",
+        description:
+          "Tudatosan felépített regeneráló fogások magas, teljes értékű fehérjetartalommal, glikogénpótló összetett szénhidrátokkal és gyulladáscsökkentő egészséges zsírokkal."
+      }
+    },
+    {
+      id: "everyday",
+      en: {
+        name: "Everyday Dishes",
+        description:
+          "Ten dependable home-cooked classics for regular weekdays — from honest tomato-basil spaghetti, Hungarian mushroom stew, and fresh basil pesto pasta to comforting soups and dahls."
+      },
+      hu: {
+        name: "Hétköznapi ételek",
+        description:
+          "Tíz megbízható, szerethető házi kedvenc a sűrű hétköznapokra — a klasszikus paradicsomos spagettitől, a házi gombapörkölttől és a friss pesztós tésztától a könnyű levesekig."
+      }
+    },
+    {
+      id: "desserts",
+      en: {
+        name: "Desserts",
+        description:
+          "Naturally sweetened home-made treats crafted with dark cacao, orchard fruits, whole oats, toasted nuts, almond meal, and light farmer's curd — zero refined white sugar."
+      },
+      hu: {
+        name: "Desszertek",
+        description:
+          "Természetesen édesített házi finomságok valódi kakaóval, gyümölcsökkel, zabpehellyel, pirított olajos magvakkal, mandulaliszttel és könnyű túróval — finomított cukor nélkül."
       }
     }
   ],
@@ -1149,10 +1228,11 @@ window.LEVIS_KITCHEN_DATA = {
       }
     },
 
-    /* 7. SEASONAL — Roasted Butternut Squash, Beluga Lentil & Pomegranate Warm Salad */
+    /* 7. SEASONAL (AUTUMN) — Roasted Butternut Squash, Beluga Lentil & Pomegranate Warm Salad */
     {
       id: "butternut-lentil-warm-salad",
       category: "seasonal",
+      season: "autumn",
       image: "./images/butternut-lentil-salad.jpg",
       complexity: 2,
       price: 1,
@@ -1293,10 +1373,11 @@ window.LEVIS_KITCHEN_DATA = {
       }
     },
 
-    /* 8. SEASONAL — Forest Mushroom, Thyme & Pearl Barley Slow Risotto */
+    /* 8. SEASONAL (AUTUMN) — Forest Mushroom, Thyme & Pearl Barley Slow Risotto */
     {
       id: "forest-mushroom-barley-risotto",
       category: "seasonal",
+      season: "autumn",
       image: "./images/mushroom-barley-risotto.jpg",
       complexity: 4,
       price: 2,

@@ -383,6 +383,9 @@
       state.lang === "hu"
         ? "Farkas Levente — a Levi's kitchen alapítója"
         : "Levente Farkas — Founder of Levi's kitchen";
+    var founderName = state.lang === "hu" ? "Farkas Levente" : "Levente Farkas";
+    var founderUni =
+      state.lang === "hu" ? "Budapesti Corvinus Egyetem" : "Corvinus University of Budapest";
     var socialsAria =
       state.lang === "hu" ? "Farkas Levente közösségi oldalai" : "Levente Farkas social profiles";
 
@@ -412,14 +415,24 @@
       escapeHtml(founderAlt) +
       '" class="founder-photo" />' +
       "</figure>" +
+      '<div class="founder-identity">' +
+      '<span class="founder-name">' +
+      escapeHtml(founderName) +
+      "</span>" +
+      '<span class="founder-uni">' +
+      escapeHtml(founderUni) +
+      "</span>" +
+      "</div>" +
       '<div class="founder-socials" aria-label="' +
       escapeHtml(socialsAria) +
       '">' +
-      '<a href="https://www.instagram.com/leventefarkas_/" id="founder-instagram-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @leventefarkas_" title="Instagram">' +
+      '<a href="https://www.instagram.com/leventefarkas_/" id="founder-instagram-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @leventefarkas_">' +
       renderInstagramLogoSvg() +
+      '<span class="social-logo-label">Instagram</span>' +
       "</a>" +
-      '<a href="https://www.linkedin.com/in/levente-farkas-700027391/" id="founder-linkedin-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Levente Farkas" title="LinkedIn">' +
+      '<a href="https://www.linkedin.com/in/levente-farkas-700027391/" id="founder-linkedin-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Levente Farkas">' +
       renderLinkedInLogoSvg() +
+      '<span class="social-logo-label">LinkedIn</span>' +
       "</a>" +
       "</div>" +
       "</div>" +

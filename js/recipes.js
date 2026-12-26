@@ -208,6 +208,19 @@ window.LEVIS_KITCHEN_DATA = {
 
   categories: [
     {
+      id: "breakfast",
+      en: {
+        name: "Breakfast",
+        description:
+          "Energizing home-made morning meals — from creamy honey-blueberry rolled oats, cottage-avocado sourdough toast, and fluffy oat-banana pancakes to classic skillet ham & eggs."
+      },
+      hu: {
+        name: "Reggeli",
+        description:
+          "Lendületet adó házi reggelik — a mézes-áfonyás krémes zabkásától, az avokádós-cottage cheese-es pirítóstól és a zabpelyhes palacsintától a klasszikus serpenyős Ham & Eggsig."
+      }
+    },
+    {
       id: "wraps",
       en: {
         name: "Wraps",
@@ -316,12 +329,12 @@ window.LEVIS_KITCHEN_DATA = {
       en: {
         name: "After Workout",
         description:
-          "Purpose-built recovery meals pairing 35–45 g of clean complete protein with smart glycogen-replenishing complex carbohydrates, electrolytes, and anti-inflammatory fats."
+          "Purpose-built recovery plates and quick high-protein shakes pairing 30–45 g of clean complete protein with glycogen-replenishing carbohydrates, antioxidants, and healthy fats."
       },
       hu: {
         name: "Edzés után",
         description:
-          "Tudatosan felépített regeneráló fogások magas, teljes értékű fehérjetartalommal, glikogénpótló összetett szénhidrátokkal és gyulladáscsökkentő egészséges zsírokkal."
+          "Tudatosan felépített regeneráló meleg fogások és gyors, magas fehérjetartalmú turmixok (shake-ek) glikogénpótló összetett szénhidrátokkal és egészséges zsírokkal."
       }
     },
     {

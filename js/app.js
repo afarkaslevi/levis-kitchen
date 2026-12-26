@@ -464,6 +464,19 @@
     );
   }
 
+  function renderMailLogoSvg() {
+    return (
+      '<svg class="social-app-logo" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5" fill="#ffffff" stroke="#e2ddd5" stroke-width="1.2" />' +
+      '<path d="M4.5 8.2V17c0 .55.45 1 1 1h2.1v-6.45L4.5 9.2v-1z" fill="#4285F4" />' +
+      '<path d="M19.5 8.2V17c0 .55-.45 1-1 1h-2.1v-6.45l3.1-2.35v-1z" fill="#34A853" />' +
+      '<path d="M16.4 6.7v4.85l3.1-2.35V7.9c0-1.15-1.3-1.82-2.22-1.12l-.88.67z" fill="#FBBC04" />' +
+      '<path d="M7.6 11.55V6.7L12 10.02 16.4 6.7v4.85L12 14.85 7.6 11.55z" fill="#EA4335" />' +
+      '<path d="M4.5 7.9v1.3l3.1 2.35V6.7l-.88-.67C5.8 6.08 4.5 6.75 4.5 7.9z" fill="#C5221F" />' +
+      "</svg>"
+    );
+  }
+
   /* ------------------------------------------------------------------------
      View 1: Initial Front Page ("Levi's kitchen" + Description About the Page)
      ------------------------------------------------------------------------ */
@@ -593,6 +606,10 @@
       '<a href="https://www.linkedin.com/in/levente-farkas-700027391/" id="founder-linkedin-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Levente Farkas">' +
       renderLinkedInLogoSvg() +
       '<span class="social-logo-label">LinkedIn</span>' +
+      "</a>" +
+      '<a href="mailto:farkas.levente05@gmail.com" id="founder-mail-link" class="social-logo-link" aria-label="Mail — farkas.levente05@gmail.com" title="farkas.levente05@gmail.com">' +
+      renderMailLogoSvg() +
+      '<span class="social-logo-label">Mail</span>' +
       "</a>" +
       "</div>" +
       "</div>" +

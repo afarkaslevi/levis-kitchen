@@ -1890,11 +1890,11 @@
     },
 
     /* ======================================================================
-       EGG (+1 — Classic Ham & Eggs)
+       BREAKFAST (Moved from Egg — Classic Ham & Eggs)
        ====================================================================== */
     {
       id: "classic-skillet-ham-and-eggs",
-      category: "egg",
+      category: "breakfast",
       image: "./images/egg-classic-ham-and-eggs.jpg",
       complexity: 1,
       price: 1,

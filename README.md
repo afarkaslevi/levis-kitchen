@@ -2,13 +2,13 @@
 
 The Saint Graal of home-made healthy and nourishing everyday recipes — founded and funded as a non-profit healthy-lifestyle project by **Levente Farkas** (*Corvinus University of Budapest*).
 
-A minimalist, spacious, mobile-responsive bilingual (**English & Magyar**) website featuring **88 healthy home-made recipes & shakes** across **12 categories**, with instant dish & ingredient search.
+A minimalist, spacious, mobile-responsive bilingual (**English & Magyar**) website featuring **92 healthy home-made recipes, shakes & sauces** across **13 categories**, with instant dish & ingredient search.
 
 ## Features
 
-- **Front-Page Introduction & Founder Section**: Opens on an airy editorial introduction with founder portrait, direct Instagram, LinkedIn & Mail (`farkas.levente05@gmail.com`) links, a visual guide to reading the recipe ratings, and the circular *Levi's kitchen* crest emblem.
-- **Live Dish & Ingredient Search**: Search across all 88 recipes and ingredients in English or Hungarian (accent-insensitive).
-- **12 Category Menu Tabs** (including a botanical-green **Vegan** tab):
+- **Front-Page Introduction & Founder Section**: Opens on an airy editorial introduction with founder portrait, direct Instagram, LinkedIn & Gmail compose (`farkas.levente05@gmail.com`) links, a visual guide to reading the recipe ratings, and the circular *Levi's kitchen* crest emblem.
+- **Live Dish & Ingredient Search**: Search across all 92 recipes and ingredients in English or Hungarian (accent-insensitive).
+- **13 Category Menu Tabs** (including a botanical-green **Vegan** tab):
   - **Breakfast** (4 recipes — Creamy Rolled Oats with Blueberries & Raw Honey, Smashed Avocado & Cottage Cheese Sourdough Toast, Fluffy Whole-Oat & Banana Pancakes, and Classic Skillet Ham & Eggs)
   - **Wraps** (8 recipes — including 2 easy street-style wraps with crispy oven French fries inside)
   - **Chicken** (10 recipes — including classic Chicken & Rice and quick 20-minute everyday meals)
@@ -20,6 +20,7 @@ A minimalist, spacious, mobile-responsive bilingual (**English & Magyar**) websi
   - **Vegan** (6 100% plant-based recipes, highlighted in green)
   - **After Workout** (10 recipes — 6 high-protein recovery plates + 4 post-workout protein shakes)
   - **Everyday Dishes** (10 regular-day classics including tomato-basil spaghetti, Hungarian mushroom stew, and basil pesto pasta)
+  - **Sauces** (4 clean home-made sauces — Home-Made Kentucky Golden Sauce, High-Protein Garlic-Dill Greek Yogurt Sauce, Fresh Herb Chimichurri, and Smoky Roasted Red Pepper & Charred Tomato Sauce)
   - **Desserts** (6 naturally sweetened desserts)
 - **Complete Recipe Pages**:
   - High-resolution dish photography and multi-paragraph culinary & nutritional descriptions
@@ -27,7 +28,7 @@ A minimalist, spacious, mobile-responsive bilingual (**English & Magyar**) websi
   - Step-by-step cooking process grouped into timed sections, showing the exact duration of every section and individual step
   - **5-Star Complexity** (`★★★★★`) indicator for cooking difficulty
   - **3-`$` Ingredient Cost** (`$$$`) indicator for overall basket price
-- **Bilingual (`EN` / `HU`) & Light / Dark Themes**: Instant switching between English and idiomatic Hungarian across all 88 recipes and UI labels, in warm linen light mode or calm espresso dark mode.
+- **Bilingual (`EN` / `HU`) & Light / Dark Themes**: Instant switching between English and idiomatic Hungarian across all 92 recipes and UI labels, in warm linen light mode or calm espresso dark mode.
 
 ## Running Locally
 

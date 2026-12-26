@@ -741,6 +741,455 @@
           }
         ]
       }
+    },
+
+    /* ======================================================================
+       SAUCES (+4 Healthy Home-Made Sauces — incl. Kentucky Golden Sauce)
+       ====================================================================== */
+    {
+      id: "sauce-kentucky-golden",
+      category: "sauces",
+      image: "./images/sauce-kentucky-golden.jpg",
+      complexity: 1,
+      price: 1,
+      totalMinutes: 12,
+      prepMinutes: 4,
+      defaultServings: 4,
+      en: {
+        title: "Home-Made Kentucky Golden Sauce",
+        excerpt:
+          "A clean, glossy golden-amber smoky honey-mustard barbecue sauce — tangy, lightly sweet, and rich with yellow & Dijon mustard, raw honey, apple cider vinegar, and smoked paprika.",
+        description: [
+          "Inspired by the iconic tangy-smoky Kentucky Gold barbecue mustard sauce, this clean home-made version ditches corn syrup, refined vegetable oils, and artificial colourings in favour of real Dijon and mild yellow mustard, raw floral honey, and a touch of turmeric and smoked paprika.",
+          "Simmering the sauce gently for just six minutes blooms the garlic, onion, and smoky spices into a velvety amber glaze that pairs brilliantly with oven-baked chicken strips, chicken and rice, wraps, or crispy oven French fries."
+        ],
+        highlights: ["No Refined Sugar or Oils", "Iconic Tangy-Smoky Gold", "Keeps 2 Weeks Chilled"],
+        ingredients: [
+          { name: "Mild yellow mustard", qty: 3, unit: "tbsp" },
+          { name: "Smooth Dijon mustard", qty: 1.5, unit: "tbsp" },
+          { name: "Raw floral honey", qty: 2.5, unit: "tbsp" },
+          { name: "Apple cider vinegar", qty: 1.5, unit: "tbsp" },
+          { name: "Pure tomato paste (no added sugar)", qty: 2, unit: "tsp" },
+          { name: "Worcestershire sauce or tamari soy sauce", qty: 1, unit: "tsp" },
+          { name: "Smoked paprika & garlic powder", qty: 1, unit: "tsp" },
+          { name: "Onion powder & ground turmeric (for natural golden glow)", qty: 0.5, unit: "tsp" },
+          { name: "Warm water, sea salt & cracked black pepper", qty: 1.5, unit: "tbsp" }
+        ],
+        sections: [
+          {
+            title: "Measure & Cold Whisk",
+            minutes: 4,
+            steps: [
+              {
+                heading: "Whisk mustards, raw honey, vinegar, and spices",
+                minutes: 4,
+                text: "In a small heavy-bottomed saucepan (off the heat), whisk together the yellow mustard, Dijon mustard, raw honey, apple cider vinegar, tomato paste, Worcestershire sauce, smoked paprika, garlic powder, onion powder, turmeric, and water until completely lump-free."
+              }
+            ]
+          },
+          {
+            title: "Gentle Flavor-Blooming Simmer",
+            minutes: 6,
+            steps: [
+              {
+                heading: "Warm gently until glossy and thickened",
+                minutes: 6,
+                text: "Place the saucepan over low heat and simmer gently for 5 to 6 minutes, whisking often so the honey never scorches, until the spices bloom and the sauce turns deep, glossy golden-amber."
+              }
+            ]
+          },
+          {
+            title: "Cool & Serve",
+            minutes: 2,
+            steps: [
+              {
+                heading: "Finish with cracked pepper and transfer to bowl",
+                minutes: 2,
+                text: "Remove from the heat, stir in freshly cracked black pepper and a pinch of sea salt to taste, and let cool slightly — it thickens further as it rests. Serve warm as a glaze or chilled as a dipping sauce."
+              }
+            ]
+          }
+        ]
+      },
+      hu: {
+        title: "Házi Kentucky Golden szósz (füstös mézes-mustáros aranyszósz)",
+        excerpt:
+          "Fényes, aranysárga, füstösen édes-fanyar házi barbecue-mustárszósz dijoni és enyhe mustárból, termelői mézből, almaecetből és füstölt paprikából — finomított cukor nélkül.",
+        description: [
+          "A népszerű füstös-mézes Kentucky Gold szósz tiszta, házilag készített változata: kukoricaszirup, finomított étolaj és mesterséges színezékek helyett valódi mustárra, termelői virágmézre, almaecetre, füstölt paprikára és egy csipet kurkumára épül.",
+          "Mindössze hat perc kíméletes összemelegítés alatt a fűszerek aromái összeérnek, és selymes, sűrű aranybarna mártás születik, amely tökéletes sütőben sült csirkecsíkokhoz, csirke-rizshez, wrapekbe vagy házi sült krumpli mellé."
+        ],
+        highlights: ["Finomított cukor nélkül", "Ikonikus füstös-mézes íz", "Hűtőben 2 hétig eláll"],
+        ingredients: [
+          { name: "Enyhe csemege vagy amerikai sárga mustár", qty: 3, unit: "ek" },
+          { name: "Sima dijoni mustár", qty: 1.5, unit: "ek" },
+          { name: "Termelői virágméz", qty: 2.5, unit: "ek" },
+          { name: "Almaecet", qty: 1.5, unit: "ek" },
+          { name: "Sűrített paradicsom (cukormentes)", qty: 2, unit: "tk" },
+          { name: "Worcestershire-szósz vagy szójaszósz", qty: 1, unit: "tk" },
+          { name: "Füstölt fűszerpaprika és fokhagymapor", qty: 1, unit: "tk" },
+          { name: "Vöröshagymapor és csipet kurkuma (az aranyszínért)", qty: 0.5, unit: "tk" },
+          { name: "Víz, tengeri só és frissen őrölt fekete bors", qty: 1.5, unit: "ek" }
+        ],
+        sections: [
+          {
+            title: "Kimérés és hideg csomómentesítés",
+            minutes: 4,
+            steps: [
+              {
+                heading: "Mustárok, méz, almaecet és fűszerek összekeverése",
+                minutes: 4,
+                text: "Egy kis lábasban (még a tűzről lehúzva) kézi habverővel keverd teljesen simára a kétféle mustárt, a mézet, az almaecetet, a sűrített paradicsomot, a Worcestershire-szószt, a füstölt paprikát, fokhagyma- és hagymaport, kurkumát és vizet."
+              }
+            ]
+          },
+          {
+            title: "Kíméletes összeforralás",
+            minutes: 6,
+            steps: [
+              {
+                heading: "Besűrítés alacsony lángon",
+                minutes: 6,
+                text: "Tedd a lábast egészen kis lángra, és gyakori kevergetés mellett gyöngyöztesd 5-6 percig, amíg a fűszerek összeérnek és a szósz fényes, sűrű aranyszínűvé válik."
+              }
+            ]
+          },
+          {
+            title: "Ízesítés és hűtés",
+            minutes: 2,
+            steps: [
+              {
+                heading: "Friss bors hozzáadása és tálalás",
+                minutes: 2,
+                text: "Húzd le a tűzről, keverj bele frissen őrölt fekete borsot és egy csipet sót. Hűlés közben még tovább sűrűsödik — langyosan mázként, lehűtve mártogatósként kínáld."
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      id: "sauce-garlic-herb-greek-yogurt",
+      category: "sauces",
+      image: "./images/sauce-garlic-herb-yogurt.jpg",
+      complexity: 1,
+      price: 1,
+      totalMinutes: 8,
+      prepMinutes: 8,
+      defaultServings: 4,
+      en: {
+        title: "High-Protein Garlic, Dill & Chive Greek Yogurt Sauce",
+        excerpt:
+          "Cool, velvety strained Greek yogurt whipped with finely grated garlic, fresh garden dill, chives, lemon zest, and a thread of extra-virgin olive oil.",
+        description: [
+          "Replacing heavy mayonnaise-based white sauces with thick 2% strained Greek yogurt cuts calories by over seventy percent while adding clean dairy protein and gut-friendly live cultures to any meal.",
+          "Grating fresh garlic on a microplane and letting it rest for three minutes in lemon juice mellows any sharp bite while keeping vibrant savoury punch for wraps, chicken skewers, or roasted potatoes."
+        ],
+        highlights: ["Mayo-Free & High Protein", "8-Minute Cold Sauce", "Probiotic Greek Yogurt"],
+        ingredients: [
+          { name: "Thick strained 2% Greek yogurt", qty: 240, unit: "g" },
+          { name: "Garlic cloves, finely grated to a paste", qty: 2, unit: "cloves" },
+          { name: "Fresh dill fronds, finely chopped", qty: 2, unit: "tbsp" },
+          { name: "Fresh green chives, finely snipped", qty: 1.5, unit: "tbsp" },
+          { name: "Fresh lemon juice & pinch of lemon zest", qty: 1, unit: "tbsp" },
+          { name: "Extra-virgin olive oil", qty: 2, unit: "tsp" },
+          { name: "Sea salt & cracked black pepper", qty: 0.5, unit: "tsp" }
+        ],
+        sections: [
+          {
+            title: "Mellow Garlic & Chop Herbs",
+            minutes: 5,
+            steps: [
+              {
+                heading: "Mellow grated garlic in lemon juice",
+                minutes: 2,
+                text: "Finely grate the garlic cloves into a mixing bowl and stir with the fresh lemon juice and sea salt; let sit for 2 minutes while chopping herbs so the raw sharpness softens."
+              },
+              {
+                heading: "Finely chop fresh dill and chives",
+                minutes: 3,
+                text: "Wash, pat dry, and finely chop the fresh dill fronds and green chives."
+              }
+            ]
+          },
+          {
+            title: "Whip & Olive Oil Swirl",
+            minutes: 3,
+            steps: [
+              {
+                heading: "Fold in Greek yogurt and swirl olive oil",
+                minutes: 3,
+                text: "Add the thick Greek yogurt, lemon zest, herbs, and black pepper to the garlic-lemon bowl, whisk until creamy, and finish with a golden swirl of extra-virgin olive oil on top."
+              }
+            ]
+          }
+        ]
+      },
+      hu: {
+        title: "Fehérjedús fokhagymás-kapros-snidlinges görög joghurtszósz",
+        excerpt:
+          "Hűs, selymes görög joghurt finomra reszelt fokhagymával, friss kaporral, snidlinggel, citromhéjjal és egy csepp extra szűz olívaolajjal kikeverve.",
+        description: [
+          "A nehéz, majonézes fehér szószokat sűrű 2%-os görög joghurtra cserélve a kalóriatartalom töredékére csökken, miközben minden kanál értékes fehérjével és élőflórával gazdagítja a főételt.",
+          "Ha a lereszelt fokhagymát két percig állni hagyjuk a friss citromlében, a nyers csípőssége megszelídül, aromája viszont telt marad — kiváló wrapekbe, sült húsok és zöldségek mellé."
+        ],
+        highlights: ["Majonézmentes fehérjeszósz", "8 perc alatt kész", "Élőflórás görög joghurt"],
+        ingredients: [
+          { name: "Sűrű 2%-os görög joghurt", qty: 240, unit: "g" },
+          { name: "Fokhagymagerezd, finomra reszelve", qty: 2, unit: "gerezd" },
+          { name: "Friss kapor, finomra aprítva", qty: 2, unit: "ek" },
+          { name: "Friss snidling, felkarikázva", qty: 1.5, unit: "ek" },
+          { name: "Friss citromlé és kevés reszelt citromhéj", qty: 1, unit: "ek" },
+          { name: "Extra szűz olívaolaj", qty: 2, unit: "tk" },
+          { name: "Tengeri só és frissen őrölt bors", qty: 0.5, unit: "tk" }
+        ],
+        sections: [
+          {
+            title: "Fokhagyma és zöldfűszerek előkészítése",
+            minutes: 5,
+            steps: [
+              {
+                heading: "Reszelt fokhagyma pihentetése citromlében",
+                minutes: 2,
+                text: "Reszeld a fokhagymát egy keverőtálba, forgasd össze a citromlével és a sóval, majd hagyd állni 2 percig, hogy az íze lágyabbá váljon."
+              },
+              {
+                heading: "Kapor és snidling aprítása",
+                minutes: 3,
+                text: "Mosd meg, szárítsd le, és vágd egészen apróra a friss kaprot és a snidlinget."
+              }
+            ]
+          },
+          {
+            title: "Kikeverés és tálalás",
+            minutes: 3,
+            steps: [
+              {
+                heading: "Joghurt beleforgatása és olívaolajos díszítés",
+                minutes: 3,
+                text: "Add a tálba a görög joghurtot, a citromhéjat, a zöldfűszereket és a borsot, keverd krémesre, a tetejét pedig csorgasd meg kevés olívaolajjal."
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      id: "sauce-fresh-herb-chimichurri",
+      category: "sauces",
+      image: "./images/sauce-fresh-chimichurri.jpg",
+      complexity: 1,
+      price: 1,
+      totalMinutes: 10,
+      prepMinutes: 10,
+      defaultServings: 4,
+      en: {
+        title: "Fresh Flat-Leaf Parsley, Oregano & Garlic Chimichurri Sauce",
+        excerpt:
+          "Vibrant hand-chopped emerald Argentine herb sauce suspended in extra-virgin olive oil and tangy red wine vinegar with garlic and mild red chili.",
+        description: [
+          "Hand-chopping fresh flat-leaf parsley rather than blending it in a machine keeps the sauce bright emerald green and textured rather than bruised and bitter.",
+          "Packed with chlorophyll, vitamin K, polyphenol-rich extra-virgin olive oil, and digestive red wine vinegar, a single spoonful transforms plain grilled chicken breast, lean steak, white fish, or roasted vegetables."
+        ],
+        highlights: ["100% Vegan & Raw", "Rich in Polyphenols", "Elevates Any Lean Protein"],
+        ingredients: [
+          { name: "Fresh flat-leaf parsley leaves, finely hand-chopped", qty: 60, unit: "g" },
+          { name: "Fresh oregano leaves, finely chopped (or 1.5 tsp dried)", qty: 1.5, unit: "tbsp" },
+          { name: "Garlic cloves, very finely minced", qty: 3, unit: "cloves" },
+          { name: "Extra-virgin olive oil", qty: 4, unit: "tbsp" },
+          { name: "Red wine vinegar", qty: 2, unit: "tbsp" },
+          { name: "Dried red chili flakes", qty: 0.5, unit: "tsp" },
+          { name: "Flaky sea salt & cracked black pepper", qty: 0.5, unit: "tsp" }
+        ],
+        sections: [
+          {
+            title: "Fine Knife Herb Prep",
+            minutes: 7,
+            steps: [
+              {
+                heading: "Chop parsley, oregano, and garlic finely by hand",
+                minutes: 7,
+                text: "Wash and spin the parsley leaves thoroughly dry. Using a sharp chef's knife, chop the parsley and fresh oregano finely on a board without bruising, and mince the garlic cloves."
+              }
+            ]
+          },
+          {
+            title: "Vinegar Infusion & Olive Oil Fold",
+            minutes: 3,
+            steps: [
+              {
+                heading: "Steep garlic in vinegar and stir in herbs & oil",
+                minutes: 3,
+                text: "Stir minced garlic, red wine vinegar, chili flakes, salt, and black pepper in a bowl for 1 minute, then fold in the chopped herbs and extra-virgin olive oil until glistening."
+              }
+            ]
+          }
+        ]
+      },
+      hu: {
+        title: "Friss petrezselymes-oregánós házi chimichurri zöldfűszerszósz",
+        excerpt:
+          "Élénkzöld, késsel finomra vágott argentin zöldfűszerszósz extra szűz olívaolajjal, vörösborecettel, fokhagymával és enyhe chilivel.",
+        description: [
+          "Ha a friss petrezselyemleveleket turmixgép helyett éles késsel aprítjuk fel, a szósz megőrzi smaragdzöld színét és rusztikus, friss textúráját anélkül, hogy pépesedne.",
+          "Klorofillban, K-vitaminban és polifenolokban gazdag extra szűz olívaolajra épül — egyetlen kanál is új szintre emeli az egyszerű sült csirkemellet, sovány marhasteaket, halat vagy sült zöldségeket."
+        ],
+        highlights: ["100% Vegán & nyers", "Antioxidáns zöldfűszerek", "Húsokhoz és zöldségekhez"],
+        ingredients: [
+          { name: "Friss sima levelű petrezselyem, késsel finomra aprítva", qty: 60, unit: "g" },
+          { name: "Friss oregánólevél aprítva (vagy 1,5 tk szárított)", qty: 1.5, unit: "ek" },
+          { name: "Fokhagymagerezd, egészen finomra vágva", qty: 3, unit: "gerezd" },
+          { name: "Extra szűz olívaolaj", qty: 4, unit: "ek" },
+          { name: "Vörösborecet", qty: 2, unit: "ek" },
+          { name: "Szárított chilipelyhek", qty: 0.5, unit: "tk" },
+          { name: "Tengeri só és frissen őrölt fekete bors", qty: 0.5, unit: "tk" }
+        ],
+        sections: [
+          {
+            title: "Zöldfűszerek aprítása késsel",
+            minutes: 7,
+            steps: [
+              {
+                heading: "Petrezselyem, oregánó és fokhagyma finomra vágása",
+                minutes: 7,
+                text: "Mosd meg és szárítsd meg alaposan a petrezselyemleveleket. Éles szakácskéssel aprítsd finomra az oregánóval együtt, majd vágd egészen apróra a fokhagymát is."
+              }
+            ]
+          },
+          {
+            title: "Összeállítás olívaolajjal",
+            minutes: 3,
+            steps: [
+              {
+                heading: "Ecetes fokhagyma és fűszerek elkeverése",
+                minutes: 3,
+                text: "Keverd el egy tálban a fokhagymát a vörösborecettel, chilivel, sóval és borssal 1 percig, majd forgasd hozzá a zöldfűszereket és az extra szűz olívaolajat."
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      id: "sauce-smoky-roasted-pepper-tomato",
+      category: "sauces",
+      image: "./images/sauce-smoky-pepper-tomato.jpg",
+      complexity: 1,
+      price: 1,
+      totalMinutes: 15,
+      prepMinutes: 5,
+      defaultServings: 4,
+      en: {
+        title: "Smoky Roasted Red Pepper & Charred Tomato Dipping Sauce",
+        excerpt:
+          "Velvety crimson dipping and spooning sauce blended from sweet roasted red bell peppers, pan-charred tomatoes, garlic, smoked paprika, lime, and olive oil.",
+        description: [
+          "Store-bought ketchups and red dips often hide up to twenty-five percent refined sugar. Blending sweet roasted red bell peppers with pan-blistered ripe tomatoes delivers natural sweetness, vitamin C, and lycopene with zero added sugar.",
+          "Smoked paprika, toasted cumin, and fresh lime juice give this silky red sauce bold warmth that works effortlessly inside tortilla wraps, alongside eggs, or as a dip for oven fries and grilled chicken."
+        ],
+        highlights: ["Zero Added Sugar", "Rich in Vitamin C & Lycopene", "100% Vegan"],
+        ingredients: [
+          { name: "Roasted red bell peppers (jarred in brine or home-roasted), drained", qty: 200, unit: "g" },
+          { name: "Ripe plum or vine tomatoes, halved", qty: 220, unit: "g" },
+          { name: "Garlic cloves, peeled", qty: 2, unit: "cloves" },
+          { name: "Smoked paprika & ground cumin", qty: 1.5, unit: "tsp" },
+          { name: "Fresh lime juice", qty: 1, unit: "tbsp" },
+          { name: "Extra-virgin olive oil", qty: 1, unit: "tbsp" },
+          { name: "Fresh coriander or parsley leaves & sea salt", qty: 1, unit: "tbsp" }
+        ],
+        sections: [
+          {
+            title: "Prep Tomatoes & Peppers",
+            minutes: 5,
+            steps: [
+              {
+                heading: "Halve tomatoes and drain roasted peppers",
+                minutes: 5,
+                text: "Slice the ripe tomatoes in half, peel the garlic cloves, and drain the roasted red bell peppers."
+              }
+            ]
+          },
+          {
+            title: "Quick Skillet Blister",
+            minutes: 7,
+            steps: [
+              {
+                heading: "Char tomatoes and garlic in a hot dry skillet",
+                minutes: 7,
+                text: "Place the tomato halves cut-side down with the garlic cloves in a hot dry skillet over medium-high heat for 6 to 7 minutes until darkly blistered and softened."
+              }
+            ]
+          },
+          {
+            title: "Silky Blend & Lime Finish",
+            minutes: 3,
+            steps: [
+              {
+                heading: "Pulse with roasted peppers, spices, and lime",
+                minutes: 3,
+                text: "Transfer the charred tomatoes and garlic into a blender with the roasted red peppers, smoked paprika, cumin, lime juice, olive oil, coriander, and sea salt. Blend smooth and serve warm or chilled."
+              }
+            ]
+          }
+        ]
+      },
+      hu: {
+        title: "Füstös sült kápia paprikás és pirított paradicsomos házi mártogatósszósz",
+        excerpt:
+          "Bársonyos vörös házi szósz édes sült paprikából, serpenyőben megkapott paradicsomból, fokhagymából, füstölt paprikából és friss lime-léből — hozzáadott cukor nélkül.",
+        description: [
+          "A bolti ketchupok és piros mártogatósok gyakran rengeteg finomított cukrot rejtenek. Az édes sült kápia vagy kaliforniai paprika és a serpenyőben megpirított paradicsom természetes édességet, C-vitamint és likopint ad egyetlen gramm hozzáadott cukor nélkül.",
+          "A füstölt paprika, a római kömény és a friss lime karakteres, selymes mártássá fogja össze — kiváló tortilla wrapekbe, tojásételek mellé, sült csirkéhez vagy házi hasábburgonya mártogatósaként."
+        ],
+        highlights: ["Hozzáadott cukor nélkül", "C-vitaminban & likopinban gazdag", "100% Vegán"],
+        ingredients: [
+          { name: "Sült piros kápia vagy kaliforniai paprika, lecsepegtetve", qty: 200, unit: "g" },
+          { name: "Érett paradicsom, félbevágva", qty: 220, unit: "g" },
+          { name: "Fokhagymagerezd, meghámozva", qty: 2, unit: "gerezd" },
+          { name: "Füstölt fűszerpaprika és őrölt római kömény", qty: 1.5, unit: "tk" },
+          { name: "Friss lime-lé", qty: 1, unit: "ek" },
+          { name: "Extra szűz olívaolaj", qty: 1, unit: "ek" },
+          { name: "Friss koriander vagy petrezselyem és tengeri só", qty: 1, unit: "ek" }
+        ],
+        sections: [
+          {
+            title: "Paradicsom és paprika előkészítése",
+            minutes: 5,
+            steps: [
+              {
+                heading: "Paradicsom félbevágása és paprika lecsepegtetése",
+                minutes: 5,
+                text: "Vágd félbe az érett paradicsomokat, tisztítsd meg a fokhagymagerezdeket, és csepegtesd le a sült paprikát."
+              }
+            ]
+          },
+          {
+            title: "Gyors serpenyős pirítás",
+            minutes: 7,
+            steps: [
+              {
+                heading: "Paradicsom és fokhagyma megpirítása",
+                minutes: 7,
+                text: "Fektesd a paradicsomokat vágott felükkel lefelé a fokhagymával együtt egy forró, száraz serpenyőbe, és süsd 6-7 percig, amíg pörzsös és puha lesz."
+              }
+            ]
+          },
+          {
+            title: "Krémesre turmixolás",
+            minutes: 3,
+            steps: [
+              {
+                heading: "Turmixolás sült paprikával és fűszerekkel",
+                minutes: 3,
+                text: "Tedd a pirított paradicsomot és fokhagymát turmixgépbe a sült paprikával, füstölt paprikával, köménnyel, lime-lével, olívaolajjal, zöldfűszerrel és sóval, majd turmixold bársonyosan simára."
+              }
+            ]
+          }
+        ]
+      }
     }
   ];
 

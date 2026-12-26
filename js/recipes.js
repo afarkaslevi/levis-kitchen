@@ -351,6 +351,19 @@ window.LEVIS_KITCHEN_DATA = {
       }
     },
     {
+      id: "sauces",
+      en: {
+        name: "Sauces",
+        description:
+          "Clean, flavour-packed home-made dipping sauces and glazes — from tangy-smoky Kentucky Golden sauce and high-protein garlic-dill Greek yogurt to fresh herb chimichurri and roasted red pepper salsa."
+      },
+      hu: {
+        name: "Szószok",
+        description:
+          "Tiszta alapanyagokból készült, ízgazdag házi mártogatósok és szószok — az aranyló füstös Kentucky Golden szósztól és a fehérjedús fokhagymás görög joghurttól a friss chimichurriig és a sült paprikás salsáig."
+      }
+    },
+    {
       id: "desserts",
       en: {
         name: "Desserts",

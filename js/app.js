@@ -607,7 +607,7 @@
       renderLinkedInLogoSvg() +
       '<span class="social-logo-label">LinkedIn</span>' +
       "</a>" +
-      '<a href="mailto:farkas.levente05@gmail.com" id="founder-mail-link" class="social-logo-link" aria-label="Mail — farkas.levente05@gmail.com" title="farkas.levente05@gmail.com">' +
+      '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=farkas.levente05@gmail.com" id="founder-mail-link" class="social-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Mail — farkas.levente05@gmail.com" title="farkas.levente05@gmail.com">' +
       renderMailLogoSvg() +
       '<span class="social-logo-label">Mail</span>' +
       "</a>" +

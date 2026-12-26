@@ -14,11 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2325201b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f7f4ee' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E"
-  />
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
   <link rel="stylesheet" href="./css/styles.css" />
   <script>
     (function () {
@@ -41,7 +37,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#about" id="brand-home-link" class="brand-link" aria-label="Levi's kitchen">
-        Levi's kitchen
+        <span class="brand-title-text">Levi's kitchen</span>
+        <img src="./images/logo-badge.png" alt="Levi's kitchen logo" class="brand-logo" width="42" height="42" />
       </a>
 
       <nav id="category-menu-tabs" class="menu-tabs" role="navigation" aria-label="Recipe categories">
@@ -76,20 +73,22 @@
           </button>
         </div>
 
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" id="lang-btn-en" class="lang-btn is-active" data-lang="en">EN</button>
-          <button type="button" id="lang-btn-hu" class="lang-btn" data-lang="hu">HU</button>
-        </div>
+        <div class="header-toggles">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button type="button" id="lang-btn-en" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" id="lang-btn-hu" class="lang-btn" data-lang="hu">HU</button>
+          </div>
 
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          class="theme-btn"
-          aria-label="Toggle light and dark theme"
-          title="Toggle theme"
-        >
-          <!-- Icon rendered by app.js -->
-        </button>
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-btn"
+            aria-label="Toggle light and dark theme"
+            title="Toggle theme"
+          >
+            <!-- Icon rendered by app.js -->
+          </button>
+        </div>
       </div>
     </div>
   </header>

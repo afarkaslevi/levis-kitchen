@@ -421,6 +421,16 @@
       "</a>";
 
     els.menuTabs.innerHTML = tabsHtml;
+
+    // On mobile horizontal scroll bars, keep the active category tab centered in view
+    if (activeTabId && els.menuTabs.scrollWidth > els.menuTabs.clientWidth) {
+      var activeTabEl = document.getElementById("tab-" + activeTabId);
+      if (activeTabEl) {
+        var targetLeft =
+          activeTabEl.offsetLeft - els.menuTabs.clientWidth / 2 + activeTabEl.clientWidth / 2;
+        els.menuTabs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+    }
   }
 
   function renderInstagramLogoSvg() {
@@ -616,6 +626,9 @@
       '<div class="directory-list">' +
       directoryRowsHtml +
       "</div>" +
+      "</div>" +
+      '<div class="main-end-emblem">' +
+      '<img src="./images/logo-badge.png" alt="Levi\'s kitchen logo" class="main-end-logo" width="164" height="164" />' +
       "</div>" +
       "</section>" +
       "</div>";
@@ -904,7 +917,7 @@
     var sectionTrackHtml = "";
     for (var s = 0; s < copy.sections.length; s++) {
       var sec = copy.sections[s];
-      var secNum = padTwo(s + 1);
+      var secNum = String(s + 1);
       sectionTrackHtml +=
         '<div class="section-time-item">' +
         '<span class="section-time-num">' +
@@ -950,14 +963,14 @@
     var cookingSectionsHtml = "";
     for (var cs = 0; cs < copy.sections.length; cs++) {
       var cSec = copy.sections[cs];
-      var cSecNum = padTwo(cs + 1);
+      var cSecNum = String(cs + 1);
       var stepsHtml = "";
 
       for (var st = 0; st < cSec.steps.length; st++) {
         var step = cSec.steps[st];
         var stepKey = rec.id + ":" + cs + ":" + st;
         var isDone = !!state.completedSteps[stepKey];
-        var displayNum = padTwo(globalStepNum);
+        var displayNum = String(globalStepNum);
         globalStepNum++;
 
         stepsHtml +=
